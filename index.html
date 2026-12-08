@@ -123,6 +123,24 @@
       outline: none !important;
       box-shadow: none !important;
     }
+
+    /* Untouchable, control-free live clip video stage */
+    .gamexis-untouchable-video {
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    .gamexis-untouchable-video::-webkit-media-controls,
+    .gamexis-untouchable-video::-webkit-media-controls-enclosure,
+    .gamexis-untouchable-video::-webkit-media-controls-panel,
+    .gamexis-untouchable-video::-webkit-media-controls-play-button,
+    .gamexis-untouchable-video::-webkit-media-controls-start-playback-button,
+    .gamexis-untouchable-video::-webkit-media-controls-timeline {
+      display: none !important;
+      -webkit-appearance: none;
+      opacity: 0 !important;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-cyanAccent selection:text-obsidian">
@@ -138,7 +156,7 @@
     <div class="max-w-[1440px] mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-3">
       <!-- Left: Brand + Primary Links -->
       <div class="flex items-center gap-4 min-w-0">
-        <button onclick="navigate('home')" class="flex items-center gap-2 shrink-0 focus:outline-none group">
+        <button type="button" onclick="navigate('home')" class="flex items-center gap-2 shrink-0 focus:outline-none group">
           <div class="w-8 h-8 rounded-lg bg-cyanAccent text-obsidian font-display font-bold text-lg flex items-center justify-center shadow-md shadow-cyanAccent/20 group-hover:scale-105 transition">
             G
           </div>
@@ -150,14 +168,14 @@
 
         <!-- Desktop Horizontal Nav (All 8 Pillars) -->
         <nav class="hidden xl:flex items-center gap-0.5" id="desktop-nav">
-          <button data-nav="home" onclick="navigate('home')" class="nav-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-cyanAccent bg-cyanAccent/10 transition">Overview</button>
-          <button data-nav="esports" onclick="navigate('esports')" class="nav-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white hover:bg-card transition">Tournaments & Brackets</button>
-          <button data-nav="stats" onclick="navigate('stats')" class="nav-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white hover:bg-card transition">Rankings & Stats</button>
-          <button data-nav="news" onclick="navigate('news', 'ALL')" class="nav-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white hover:bg-card transition">News & Guides</button>
-          <button data-nav="database" onclick="navigate('database', 'catalog')" class="nav-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white hover:bg-card transition">Game Database</button>
-          <button data-nav="community" onclick="navigate('community')" class="nav-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white hover:bg-card transition">Community</button>
-          <button data-nav="tools" onclick="navigate('tools')" class="nav-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white hover:bg-card transition">Gaming Tools</button>
-          <button data-nav="admin" onclick="navigate('admin')" class="nav-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-amberAccent hover:bg-amberAccent/10 transition flex items-center gap-1">
+          <button type="button" data-nav="home" onclick="navigate('home')" class="nav-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-cyanAccent bg-cyanAccent/10 transition">Overview</button>
+          <button type="button" data-nav="esports" onclick="navigate('esports')" class="nav-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white hover:bg-card transition">Tournaments & Brackets</button>
+          <button type="button" data-nav="stats" onclick="navigate('stats')" class="nav-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white hover:bg-card transition">Rankings & Stats</button>
+          <button type="button" data-nav="news" onclick="navigate('news', 'ALL')" class="nav-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white hover:bg-card transition">News & Guides</button>
+          <button type="button" data-nav="database" onclick="navigate('database', 'catalog')" class="nav-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white hover:bg-card transition">Game Database</button>
+          <button type="button" data-nav="community" onclick="navigate('community')" class="nav-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white hover:bg-card transition">Community</button>
+          <button type="button" data-nav="tools" onclick="navigate('tools')" class="nav-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white hover:bg-card transition">Gaming Tools</button>
+          <button type="button" data-nav="admin" onclick="navigate('admin')" class="nav-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-amberAccent hover:bg-amberAccent/10 transition flex items-center gap-1">
             <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
             <span>Admin CMS</span>
           </button>
@@ -177,7 +195,7 @@
             placeholder="Search tournaments, teams, games..."
             class="w-full bg-card border border-borderTight focus:border-cyanAccent rounded-md pl-8 pr-6 py-1.5 text-xs text-white placeholder-slate-400 focus:outline-none transition"
           />
-          <button id="clear-search-btn" onclick="clearGlobalSearch()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+          <button type="button" id="clear-search-btn" onclick="clearGlobalSearch()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
             <i data-lucide="x" class="w-3 h-3"></i>
           </button>
 
@@ -198,34 +216,34 @@
         </div>
 
         <!-- Spoiler-Shield Toggle -->
-        <button id="spoiler-toggle-btn" onclick="toggleSpoilerShield()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-borderTight bg-card hover:border-cyanAccent text-xs text-slate-300 transition" title="Toggle Spoiler-Shield">
+        <button type="button" id="spoiler-toggle-btn" onclick="toggleSpoilerShield()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-borderTight bg-card hover:border-cyanAccent text-xs text-slate-300 transition" title="Toggle Spoiler-Shield">
           <i data-lucide="eye" id="spoiler-icon" class="w-3.5 h-3.5 text-cyanAccent"></i>
           <span id="spoiler-label" class="hidden sm:inline font-medium">Spoilers: ON</span>
         </button>
 
         <!-- Notification Center Bell -->
         <div class="relative">
-          <button onclick="toggleNotifDropdown()" class="relative p-1.5 rounded-md bg-card border border-borderTight hover:border-cyanAccent text-slate-300 hover:text-cyanAccent transition" title="Notification Center">
+          <button type="button" onclick="toggleNotifDropdown()" class="relative p-1.5 rounded-md bg-card border border-borderTight hover:border-cyanAccent text-slate-300 hover:text-cyanAccent transition" title="Notification Center">
             <i data-lucide="bell" class="w-4 h-4"></i>
             <span id="notif-badge" class="absolute -top-1 -right-1 bg-coralAccent text-white text-[9px] font-bold w-3.5 h-3.5 rounded-full flex items-center justify-center tabular-nums">3</span>
           </button>
           <div id="notif-dropdown" class="hidden absolute right-0 mt-1.5 w-80 bg-card border border-borderSubtle rounded-lg shadow-2xl p-3.5 z-50">
             <div class="flex items-center justify-between pb-2 mb-2 border-b border-borderTight">
               <span class="font-display font-bold text-xs uppercase tracking-wider text-white">Notification Center</span>
-              <button onclick="markAllNotifsRead()" class="text-[11px] text-cyanAccent hover:underline">Mark read</button>
+              <button type="button" onclick="markAllNotifsRead()" class="text-[11px] text-cyanAccent hover:underline">Mark read</button>
             </div>
             <div id="notif-list" class="space-y-2 max-h-60 overflow-y-auto"></div>
           </div>
         </div>
 
         <!-- PROF 106 SEO & Schema Inspector -->
-        <button onclick="openSeoModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-cyanAccent/10 border border-cyanAccent/30 text-cyanAccent hover:bg-cyanAccent/20 text-xs font-semibold transition" title="Inspect PROF 106 JSON-LD & SEO">
+        <button type="button" onclick="openSeoModal()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-cyanAccent/10 border border-cyanAccent/30 text-cyanAccent hover:bg-cyanAccent/20 text-xs font-semibold transition" title="Inspect PROF 106 JSON-LD & SEO">
           <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
           <span class="hidden lg:inline">SEO & Schema</span>
         </button>
 
         <!-- Gamer Profile / Login -->
-        <button id="header-auth-btn" onclick="openProfileDrawer()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-card border border-borderTight hover:border-cyanAccent text-xs transition"></button>
+        <button type="button" id="header-auth-btn" onclick="openProfileDrawer()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-card border border-borderTight hover:border-cyanAccent text-xs transition"></button>
       </div>
     </div>
 
@@ -236,20 +254,20 @@
       <div class="max-w-[1440px] mx-auto px-3 sm:px-5 h-10 flex items-center justify-between gap-4 overflow-x-auto no-scrollbar">
         <div class="flex items-center gap-1.5 shrink-0" id="discipline-strip">
           <span class="text-[11px] font-mono uppercase tracking-wider text-slate-500 mr-1.5">Disciplines:</span>
-          <button onclick="setDiscipline('ALL')" data-disc="ALL" class="disc-pill px-2.5 py-1 rounded text-xs font-semibold bg-cyanAccent text-obsidian transition">All Disciplines</button>
-          <button onclick="setDiscipline('VALORANT')" data-disc="VALORANT" class="disc-pill px-2.5 py-1 rounded text-xs font-medium text-slate-300 hover:text-white hover:bg-card transition flex items-center gap-1.5">
+          <button type="button" onclick="setDiscipline('ALL')" data-disc="ALL" class="disc-pill px-2.5 py-1 rounded text-xs font-semibold bg-cyanAccent text-obsidian transition">All Disciplines</button>
+          <button type="button" onclick="setDiscipline('VALORANT')" data-disc="VALORANT" class="disc-pill px-2.5 py-1 rounded text-xs font-medium text-slate-300 hover:text-white hover:bg-card transition flex items-center gap-1.5">
             <span class="w-1.5 h-1.5 rounded-full bg-coralAccent"></span>VALORANT
           </button>
-          <button onclick="setDiscipline('MLBB')" data-disc="MLBB" class="disc-pill px-2.5 py-1 rounded text-xs font-medium text-slate-300 hover:text-white hover:bg-card transition flex items-center gap-1.5">
+          <button type="button" onclick="setDiscipline('MLBB')" data-disc="MLBB" class="disc-pill px-2.5 py-1 rounded text-xs font-medium text-slate-300 hover:text-white hover:bg-card transition flex items-center gap-1.5">
             <span class="w-1.5 h-1.5 rounded-full bg-emeraldAccent"></span>Mobile Legends: Bang Bang
           </button>
-          <button onclick="setDiscipline('LoL')" data-disc="LoL" class="disc-pill px-2.5 py-1 rounded text-xs font-medium text-slate-300 hover:text-white hover:bg-card transition flex items-center gap-1.5">
+          <button type="button" onclick="setDiscipline('LoL')" data-disc="LoL" class="disc-pill px-2.5 py-1 rounded text-xs font-medium text-slate-300 hover:text-white hover:bg-card transition flex items-center gap-1.5">
             <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>League of Legends
           </button>
-          <button onclick="setDiscipline('CS2')" data-disc="CS2" class="disc-pill px-2.5 py-1 rounded text-xs font-medium text-slate-300 hover:text-white hover:bg-card transition flex items-center gap-1.5">
+          <button type="button" onclick="setDiscipline('CS2')" data-disc="CS2" class="disc-pill px-2.5 py-1 rounded text-xs font-medium text-slate-300 hover:text-white hover:bg-card transition flex items-center gap-1.5">
             <span class="w-1.5 h-1.5 rounded-full bg-amberAccent"></span>Counter-Strike 2
           </button>
-          <button onclick="setDiscipline('Dota 2')" data-disc="Dota 2" class="disc-pill px-2.5 py-1 rounded text-xs font-medium text-slate-300 hover:text-white hover:bg-card transition flex items-center gap-1.5">
+          <button type="button" onclick="setDiscipline('Dota 2')" data-disc="Dota 2" class="disc-pill px-2.5 py-1 rounded text-xs font-medium text-slate-300 hover:text-white hover:bg-card transition flex items-center gap-1.5">
             <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>Dota 2
           </button>
         </div>
@@ -264,14 +282,14 @@
 
     <!-- Tablet / Mobile Quick Section Strip -->
     <div class="xl:hidden bg-obsidian border-t border-borderTight px-3 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs">
-      <button onclick="navigate('home')" class="px-2.5 py-1 rounded bg-card border border-borderTight text-slate-200 shrink-0">Overview</button>
-      <button onclick="navigate('esports')" class="px-2.5 py-1 rounded bg-card border border-borderTight text-slate-200 shrink-0">Brackets</button>
-      <button onclick="navigate('stats')" class="px-2.5 py-1 rounded bg-card border border-borderTight text-slate-200 shrink-0">Rankings & Stats</button>
-      <button onclick="navigate('news', 'ALL')" class="px-2.5 py-1 rounded bg-card border border-borderTight text-slate-200 shrink-0">News & Guides</button>
-      <button onclick="navigate('database', 'catalog')" class="px-2.5 py-1 rounded bg-card border border-borderTight text-slate-200 shrink-0">Game DB</button>
-      <button onclick="navigate('tools')" class="px-2.5 py-1 rounded bg-card border border-borderTight text-slate-200 shrink-0">Tools</button>
-      <button onclick="navigate('community')" class="px-2.5 py-1 rounded bg-card border border-borderTight text-slate-200 shrink-0">Community</button>
-      <button onclick="navigate('admin')" class="px-2.5 py-1 rounded bg-amberAccent/10 border border-amberAccent/30 text-amberAccent shrink-0">Admin CMS</button>
+      <button type="button" onclick="navigate('home')" class="px-2.5 py-1 rounded bg-card border border-borderTight text-slate-200 shrink-0">Overview</button>
+      <button type="button" onclick="navigate('esports')" class="px-2.5 py-1 rounded bg-card border border-borderTight text-slate-200 shrink-0">Brackets</button>
+      <button type="button" onclick="navigate('stats')" class="px-2.5 py-1 rounded bg-card border border-borderTight text-slate-200 shrink-0">Rankings & Stats</button>
+      <button type="button" onclick="navigate('news', 'ALL')" class="px-2.5 py-1 rounded bg-card border border-borderTight text-slate-200 shrink-0">News & Guides</button>
+      <button type="button" onclick="navigate('database', 'catalog')" class="px-2.5 py-1 rounded bg-card border border-borderTight text-slate-200 shrink-0">Game DB</button>
+      <button type="button" onclick="navigate('tools')" class="px-2.5 py-1 rounded bg-card border border-borderTight text-slate-200 shrink-0">Tools</button>
+      <button type="button" onclick="navigate('community')" class="px-2.5 py-1 rounded bg-card border border-borderTight text-slate-200 shrink-0">Community</button>
+      <button type="button" onclick="navigate('admin')" class="px-2.5 py-1 rounded bg-amberAccent/10 border border-amberAccent/30 text-amberAccent shrink-0">Admin CMS</button>
     </div>
   </header>
 
@@ -300,11 +318,11 @@
             <p class="text-xs text-slate-400 mt-0.5">Real-time tournament viewership & brackets, team/player performance rankings, structured game database, and community intelligence.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button onclick="navigate('esports')" class="px-3 py-1.5 rounded-md bg-cyanAccent text-obsidian font-semibold text-xs hover:bg-cyanAccent/90 transition flex items-center gap-1.5">
+            <button type="button" onclick="navigate('esports')" class="px-3 py-1.5 rounded-md bg-cyanAccent text-obsidian font-semibold text-xs hover:bg-cyanAccent/90 transition flex items-center gap-1.5">
               <i data-lucide="git-branch" class="w-3.5 h-3.5"></i>
               <span>Open Bracket Center</span>
             </button>
-            <button onclick="navigate('stats')" class="px-3 py-1.5 rounded-md bg-obsidian border border-borderSubtle hover:border-cyanAccent text-slate-200 font-semibold text-xs transition flex items-center gap-1.5">
+            <button type="button" onclick="navigate('stats')" class="px-3 py-1.5 rounded-md bg-obsidian border border-borderSubtle hover:border-cyanAccent text-slate-200 font-semibold text-xs transition flex items-center gap-1.5">
               <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 text-cyanAccent"></i>
               <span>Pro Analytics</span>
             </button>
@@ -328,7 +346,7 @@
                 <i data-lucide="trophy" class="w-4 h-4 text-cyanAccent"></i>
                 <h2 class="font-display font-bold text-sm uppercase tracking-wider text-white">Ongoing & Upcoming Tournaments</h2>
               </div>
-              <button onclick="navigate('esports')" class="text-xs font-semibold text-cyanAccent hover:underline flex items-center gap-1">
+              <button type="button" onclick="navigate('esports')" class="text-xs font-semibold text-cyanAccent hover:underline flex items-center gap-1">
                 <span>Full Tournament Hub</span>
                 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
               </button>
@@ -359,10 +377,10 @@
               </div>
               <div class="flex items-center gap-2">
                 <div class="bg-obsidian border border-borderTight rounded-md p-0.5 flex items-center text-[11px]">
-                  <button onclick="switchHomeLeaderboard('teams')" id="lb-tab-teams" class="px-2.5 py-1 rounded font-semibold bg-cyanAccent text-obsidian transition">Teams</button>
-                  <button onclick="switchHomeLeaderboard('players')" id="lb-tab-players" class="px-2.5 py-1 rounded font-semibold text-slate-400 hover:text-white transition">Players</button>
+                  <button type="button" onclick="switchHomeLeaderboard('teams')" id="lb-tab-teams" class="px-2.5 py-1 rounded font-semibold bg-cyanAccent text-obsidian transition">Teams</button>
+                  <button type="button" onclick="switchHomeLeaderboard('players')" id="lb-tab-players" class="px-2.5 py-1 rounded font-semibold text-slate-400 hover:text-white transition">Players</button>
                 </div>
-                <button onclick="navigate('stats')" class="text-xs font-semibold text-cyanAccent hover:underline ml-1">Charts →</button>
+                <button type="button" onclick="navigate('stats')" class="text-xs font-semibold text-cyanAccent hover:underline ml-1">Charts →</button>
               </div>
             </div>
             <div class="overflow-x-auto">
@@ -381,8 +399,8 @@
                 <h2 class="font-display font-bold text-sm uppercase tracking-wider text-white">Game Database & Popular Titles</h2>
               </div>
               <div class="flex items-center gap-3">
-                <button onclick="navigate('tools')" class="text-xs text-slate-300 hover:text-cyanAccent transition">Compare Tool</button>
-                <button onclick="navigate('database', 'catalog')" class="text-xs font-semibold text-cyanAccent hover:underline">Full Catalog →</button>
+                <button type="button" onclick="navigate('tools')" class="text-xs text-slate-300 hover:text-cyanAccent transition">Compare Tool</button>
+                <button type="button" onclick="navigate('database', 'catalog')" class="text-xs font-semibold text-cyanAccent hover:underline">Full Catalog →</button>
               </div>
             </div>
             <div class="overflow-x-auto">
@@ -417,7 +435,7 @@
                 <span class="w-2 h-2 rounded-full bg-coralAccent animate-ping"></span>
                 <h3 class="font-display font-bold text-xs uppercase tracking-wider text-white">Live & Recent Matches</h3>
               </div>
-              <button onclick="navigate('esports')" class="text-[11px] text-cyanAccent hover:underline font-semibold">All Matches</button>
+              <button type="button" onclick="navigate('esports')" class="text-[11px] text-cyanAccent hover:underline font-semibold">All Matches</button>
             </div>
             <div id="sidebar-matches-list" class="divide-y divide-borderTight"></div>
           </div>
@@ -434,10 +452,10 @@
                 </span>
               </div>
               <div class="flex items-center gap-2">
-                <button onclick="syncAutomatedEsportsNews(true)" class="text-[11px] font-mono text-slate-400 hover:text-cyanAccent transition" title="Pull latest esports updates now">
+                <button type="button" onclick="syncAutomatedEsportsNews(true)" class="text-[11px] font-mono text-slate-400 hover:text-cyanAccent transition" title="Pull latest esports updates now">
                   Sync
                 </button>
-                <button onclick="navigate('news', 'ALL')" class="text-[11px] text-cyanAccent hover:underline font-semibold">Newsroom</button>
+                <button type="button" onclick="navigate('news', 'ALL')" class="text-[11px] text-cyanAccent hover:underline font-semibold">Newsroom</button>
               </div>
             </div>
             <div id="sidebar-news-list" class="divide-y divide-borderTight"></div>
@@ -450,7 +468,7 @@
                 <i data-lucide="bar-chart-2" class="w-4 h-4 text-cyanAccent"></i>
                 <h3 class="font-display font-bold text-xs uppercase tracking-wider text-white">Community Pulse Poll</h3>
               </div>
-              <button onclick="navigate('community')" class="text-[11px] text-cyanAccent hover:underline font-semibold">Forum →</button>
+              <button type="button" onclick="navigate('community')" class="text-[11px] text-cyanAccent hover:underline font-semibold">Forum →</button>
             </div>
             <div id="sidebar-poll-widget"></div>
           </div>
@@ -470,9 +488,9 @@
           <p class="text-xs text-slate-400 mt-0.5">Select an active Tier-1 event to inspect playoff trees, map scores, and peak viewership metrics.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button onclick="switchTournament('VCT')" id="tourney-btn-VCT" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-cyanAccent text-obsidian transition">VCT Pacific Stage 2</button>
-          <button onclick="switchTournament('MSC')" id="tourney-btn-MSC" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-obsidian border border-borderTight text-slate-300 hover:border-cyanAccent transition">MLBB MSC 2026</button>
-          <button onclick="switchTournament('CS2')" id="tourney-btn-CS2" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-obsidian border border-borderTight text-slate-300 hover:border-cyanAccent transition">CS2 Major 2026</button>
+          <button type="button" onclick="switchTournament('VCT')" id="tourney-btn-VCT" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-cyanAccent text-obsidian transition">VCT Pacific Stage 2</button>
+          <button type="button" onclick="switchTournament('MSC')" id="tourney-btn-MSC" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-obsidian border border-borderTight text-slate-300 hover:border-cyanAccent transition">MLBB MSC 2026</button>
+          <button type="button" onclick="switchTournament('CS2')" id="tourney-btn-CS2" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-obsidian border border-borderTight text-slate-300 hover:border-cyanAccent transition">CS2 Major 2026</button>
         </div>
       </div>
 
@@ -547,8 +565,8 @@
           <h3 class="font-display font-bold text-sm uppercase tracking-wider text-white">Complete Global Leaderboard</h3>
           <div class="flex items-center gap-2 text-xs">
             <span class="text-slate-400">Sort by:</span>
-            <button onclick="sortStatsTable('pts')" class="px-2.5 py-1 rounded bg-obsidian border border-borderTight hover:border-cyanAccent text-slate-200">Points</button>
-            <button onclick="sortStatsTable('winrate')" class="px-2.5 py-1 rounded bg-obsidian border border-borderTight hover:border-cyanAccent text-slate-200">Win Rate %</button>
+            <button type="button" onclick="sortStatsTable('pts')" class="px-2.5 py-1 rounded bg-obsidian border border-borderTight hover:border-cyanAccent text-slate-200">Points</button>
+            <button type="button" onclick="sortStatsTable('winrate')" class="px-2.5 py-1 rounded bg-obsidian border border-borderTight hover:border-cyanAccent text-slate-200">Win Rate %</button>
           </div>
         </div>
         <div class="overflow-x-auto">
@@ -586,14 +604,14 @@
           <p class="text-xs text-slate-400 mt-0.5">Automated esports wire + editorial patch notes. Filter by category, inspect Buffs & Nerfs, or save to Watchlist.</p>
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
-          <button onclick="syncAutomatedEsportsNews(true)" class="px-3 py-1.5 rounded-md text-xs font-mono font-semibold bg-emeraldAccent/15 border border-emeraldAccent/40 text-emeraldAccent hover:bg-emeraldAccent/25 transition flex items-center gap-1.5">
+          <button type="button" onclick="syncAutomatedEsportsNews(true)" class="px-3 py-1.5 rounded-md text-xs font-mono font-semibold bg-emeraldAccent/15 border border-emeraldAccent/40 text-emeraldAccent hover:bg-emeraldAccent/25 transition flex items-center gap-1.5">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
             <span>Fetch Live Wire</span>
           </button>
-          <button onclick="filterNewsCategory('ALL')" data-cat="ALL" class="news-cat-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-cyanAccent text-obsidian transition">All Posts</button>
-          <button onclick="filterNewsCategory('Esports Updates')" data-cat="Esports Updates" class="news-cat-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-obsidian border border-borderTight text-slate-300 hover:border-cyanAccent transition">Esports</button>
-          <button onclick="filterNewsCategory('Patch Notes')" data-cat="Patch Notes" class="news-cat-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-obsidian border border-borderTight text-slate-300 hover:border-cyanAccent transition">Patch Notes</button>
-          <button onclick="filterNewsCategory('Strategy Guide')" data-cat="Strategy Guide" class="news-cat-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-obsidian border border-borderTight text-slate-300 hover:border-cyanAccent transition">Strategy Guides</button>
+          <button type="button" onclick="filterNewsCategory('ALL')" data-cat="ALL" class="news-cat-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-cyanAccent text-obsidian transition">All Posts</button>
+          <button type="button" onclick="filterNewsCategory('Esports Updates')" data-cat="Esports Updates" class="news-cat-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-obsidian border border-borderTight text-slate-300 hover:border-cyanAccent transition">Esports</button>
+          <button type="button" onclick="filterNewsCategory('Patch Notes')" data-cat="Patch Notes" class="news-cat-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-obsidian border border-borderTight text-slate-300 hover:border-cyanAccent transition">Patch Notes</button>
+          <button type="button" onclick="filterNewsCategory('Strategy Guide')" data-cat="Strategy Guide" class="news-cat-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-obsidian border border-borderTight text-slate-300 hover:border-cyanAccent transition">Strategy Guides</button>
         </div>
       </div>
 
@@ -666,7 +684,7 @@
             <h1 class="font-display font-bold text-xl sm:text-2xl text-white mt-0.5">GAMEXIS Game Database</h1>
             <p class="text-xs text-slate-400 mt-0.5">Filter PC, Console, and Mobile titles by genre, platform, and user rating, or inspect VideoGame JSON-LD markup.</p>
           </div>
-          <button onclick="navigate('tools')" class="px-3 py-1.5 rounded-md bg-cyanAccent/10 border border-cyanAccent/30 text-cyanAccent text-xs font-semibold hover:bg-cyanAccent/20 transition self-start">
+          <button type="button" onclick="navigate('tools')" class="px-3 py-1.5 rounded-md bg-cyanAccent/10 border border-cyanAccent/30 text-cyanAccent text-xs font-semibold hover:bg-cyanAccent/20 transition self-start">
             Open Comparison & Release Calendar →
           </button>
         </div>
@@ -713,9 +731,9 @@
           <p class="text-xs text-slate-400 mt-0.5">Track upcoming 2026–2027 releases, compare titles side-by-side, or search competitive terminology.</p>
         </div>
         <div class="flex flex-wrap gap-1.5 bg-obsidian p-1 rounded-md border border-borderTight self-start">
-          <button onclick="switchToolsTab('calendar')" id="tools-tab-calendar" class="px-3 py-1 rounded text-xs font-semibold bg-cyanAccent text-obsidian transition">Release Calendar</button>
-          <button onclick="switchToolsTab('compare')" id="tools-tab-compare" class="px-3 py-1 rounded text-xs font-semibold text-slate-300 hover:text-white transition">Game Comparison</button>
-          <button onclick="switchToolsTab('glossary')" id="tools-tab-glossary" class="px-3 py-1 rounded text-xs font-semibold text-slate-300 hover:text-white transition">Gaming Glossary</button>
+          <button type="button" onclick="switchToolsTab('calendar')" id="tools-tab-calendar" class="px-3 py-1 rounded text-xs font-semibold bg-cyanAccent text-obsidian transition">Release Calendar</button>
+          <button type="button" onclick="switchToolsTab('compare')" id="tools-tab-compare" class="px-3 py-1 rounded text-xs font-semibold text-slate-300 hover:text-white transition">Game Comparison</button>
+          <button type="button" onclick="switchToolsTab('glossary')" id="tools-tab-glossary" class="px-3 py-1 rounded text-xs font-semibold text-slate-300 hover:text-white transition">Gaming Glossary</button>
         </div>
       </div>
 
@@ -773,7 +791,7 @@
           <h1 class="font-display font-bold text-xl sm:text-2xl text-white mt-0.5">Community Forum, Polls & Gamer Profiles</h1>
           <p class="text-xs text-slate-400 mt-0.5">Start threads, post replies, upvote discussions, and vote in live community polls.</p>
         </div>
-        <button onclick="openNewThreadModal()" class="px-3.5 py-2 rounded-md bg-cyanAccent hover:bg-cyanAccent/90 text-obsidian font-bold text-xs flex items-center gap-1.5 self-start transition">
+        <button type="button" onclick="openNewThreadModal()" class="px-3.5 py-2 rounded-md bg-cyanAccent hover:bg-cyanAccent/90 text-obsidian font-bold text-xs flex items-center gap-1.5 self-start transition">
           <i data-lucide="message-square-plus" class="w-4 h-4"></i>
           <span>New Discussion Thread</span>
         </button>
@@ -783,11 +801,11 @@
         <div class="lg:col-span-8 space-y-4">
           <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
             <span class="text-xs text-slate-400 font-semibold mr-1">Filter:</span>
-            <button onclick="filterForumTag('ALL')" class="forum-filter-btn px-2.5 py-1 rounded text-xs font-semibold bg-cyanAccent text-obsidian">All Threads</button>
-            <button onclick="filterForumTag('VALORANT')" class="forum-filter-btn px-2.5 py-1 rounded text-xs font-semibold bg-card border border-borderTight text-slate-300">VALORANT</button>
-            <button onclick="filterForumTag('MLBB')" class="forum-filter-btn px-2.5 py-1 rounded text-xs font-semibold bg-card border border-borderTight text-slate-300">MLBB</button>
-            <button onclick="filterForumTag('CS2')" class="forum-filter-btn px-2.5 py-1 rounded text-xs font-semibold bg-card border border-borderTight text-slate-300">CS2</button>
-            <button onclick="filterForumTag('Esports')" class="forum-filter-btn px-2.5 py-1 rounded text-xs font-semibold bg-card border border-borderTight text-slate-300">Esports</button>
+            <button type="button" onclick="filterForumTag('ALL')" class="forum-filter-btn px-2.5 py-1 rounded text-xs font-semibold bg-cyanAccent text-obsidian">All Threads</button>
+            <button type="button" onclick="filterForumTag('VALORANT')" class="forum-filter-btn px-2.5 py-1 rounded text-xs font-semibold bg-card border border-borderTight text-slate-300">VALORANT</button>
+            <button type="button" onclick="filterForumTag('MLBB')" class="forum-filter-btn px-2.5 py-1 rounded text-xs font-semibold bg-card border border-borderTight text-slate-300">MLBB</button>
+            <button type="button" onclick="filterForumTag('CS2')" class="forum-filter-btn px-2.5 py-1 rounded text-xs font-semibold bg-card border border-borderTight text-slate-300">CS2</button>
+            <button type="button" onclick="filterForumTag('Esports')" class="forum-filter-btn px-2.5 py-1 rounded text-xs font-semibold bg-card border border-borderTight text-slate-300">Esports</button>
           </div>
           <div id="forum-threads-container" class="space-y-4"></div>
         </div>
@@ -819,7 +837,7 @@
           <h1 class="font-display font-bold text-xl sm:text-2xl text-white mt-0.5">Live Content Publisher, Scoreboard & Moderation</h1>
           <p class="text-xs text-slate-400 mt-0.5">Changes made here immediately update the Overview tables, brackets, news feed, and Game Database.</p>
         </div>
-        <button onclick="resetDemoData()" class="px-3 py-1.5 rounded-md bg-obsidian border border-borderTight hover:border-coralAccent text-xs text-slate-300 hover:text-coralAccent transition self-start">
+        <button type="button" onclick="resetDemoData()" class="px-3 py-1.5 rounded-md bg-obsidian border border-borderTight hover:border-coralAccent text-xs text-slate-300 hover:text-coralAccent transition self-start">
           Reset Default Demo Data
         </button>
       </div>
@@ -996,7 +1014,7 @@
         <span>— Esports Analytics, Tournament Tracker & Gaming Hub</span>
       </div>
       <div class="flex flex-wrap items-center gap-3">
-        <button onclick="openSeoModal()" class="text-cyanAccent hover:underline font-medium flex items-center gap-1">
+        <button type="button" onclick="openSeoModal()" class="text-cyanAccent hover:underline font-medium flex items-center gap-1">
           <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
           <span>PROF 106 SEO & Schema Inspector</span>
         </button>
@@ -1023,7 +1041,7 @@
           <h2 id="modal-art-title" class="font-display font-bold text-xl text-white"></h2>
           <p id="modal-art-meta" class="text-xs text-slate-400 mt-1"></p>
         </div>
-        <button onclick="closeModal('article-modal')" class="p-1.5 rounded bg-obsidian border border-borderTight text-slate-400 hover:text-white shrink-0">
+        <button type="button" onclick="closeModal('article-modal')" class="p-1.5 rounded bg-obsidian border border-borderTight text-slate-400 hover:text-white shrink-0">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -1033,11 +1051,11 @@
       </div>
       <div id="modal-art-body" class="text-xs sm:text-sm text-slate-300 leading-relaxed space-y-3"></div>
       <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-borderTight">
-        <button id="modal-bookmark-btn" class="px-3 py-1.5 rounded-md bg-obsidian border border-borderTight hover:border-cyanAccent text-xs font-semibold text-white flex items-center gap-1.5 transition">
+        <button type="button" id="modal-bookmark-btn" class="px-3 py-1.5 rounded-md bg-obsidian border border-borderTight hover:border-cyanAccent text-xs font-semibold text-white flex items-center gap-1.5 transition">
           <i data-lucide="bookmark" class="w-3.5 h-3.5 text-cyanAccent"></i>
           <span>Save to Watchlist</span>
         </button>
-        <button onclick="openSeoModal()" class="px-3 py-1.5 rounded-md bg-cyanAccent/10 border border-cyanAccent/30 text-xs font-semibold text-cyanAccent flex items-center gap-1.5">
+        <button type="button" onclick="openSeoModal()" class="px-3 py-1.5 rounded-md bg-cyanAccent/10 border border-cyanAccent/30 text-xs font-semibold text-cyanAccent flex items-center gap-1.5">
           <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
           <span>Inspect NewsArticle JSON-LD</span>
         </button>
@@ -1050,7 +1068,7 @@
     <div class="bg-card border border-borderSubtle rounded-lg max-w-lg w-full p-5 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-borderTight pb-2.5">
         <span id="modal-match-tourney" class="text-xs font-mono font-bold uppercase tracking-wider text-cyanAccent">VCT Pacific Stage 2</span>
-        <button onclick="closeModal('match-modal')" class="p-1 rounded bg-obsidian border border-borderTight text-slate-400 hover:text-white">
+        <button type="button" onclick="closeModal('match-modal')" class="p-1 rounded bg-obsidian border border-borderTight text-slate-400 hover:text-white">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -1074,7 +1092,7 @@
             <p id="gcm-meta" class="text-xs text-slate-400">Moonton • Mobile • Released 2016-07-14</p>
           </div>
         </div>
-        <button onclick="closeGameClipModal()" class="p-1.5 rounded bg-obsidian border border-borderTight text-slate-400 hover:text-white shrink-0">
+        <button type="button" onclick="closeGameClipModal()" class="p-1.5 rounded bg-obsidian border border-borderTight text-slate-400 hover:text-white shrink-0">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -1086,10 +1104,10 @@
 
       <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-borderTight">
         <div class="flex flex-wrap items-center gap-2">
-          <button id="gcm-fav-btn" class="px-3 py-1.5 rounded-md bg-obsidian border border-borderTight hover:border-coralAccent text-xs font-semibold text-white transition"></button>
-          <button id="gcm-news-btn" class="px-3 py-1.5 rounded-md bg-obsidian border border-borderTight hover:border-cyanAccent text-xs font-semibold text-cyanAccent transition">Related News & Guides →</button>
+          <button type="button" id="gcm-fav-btn" class="px-3 py-1.5 rounded-md bg-obsidian border border-borderTight hover:border-coralAccent text-xs font-semibold text-white transition"></button>
+          <button type="button" id="gcm-news-btn" class="px-3 py-1.5 rounded-md bg-obsidian border border-borderTight hover:border-cyanAccent text-xs font-semibold text-cyanAccent transition">Related News & Guides →</button>
         </div>
-        <button id="gcm-schema-btn" class="px-3 py-1.5 rounded-md bg-cyanAccent/10 border border-cyanAccent/30 text-xs font-semibold text-cyanAccent">
+        <button type="button" id="gcm-schema-btn" class="px-3 py-1.5 rounded-md bg-cyanAccent/10 border border-cyanAccent/30 text-xs font-semibold text-cyanAccent">
           Inspect VideoGame JSON-LD
         </button>
       </div>
@@ -1101,7 +1119,7 @@
     <div class="bg-card border border-borderSubtle rounded-lg max-w-xl w-full max-h-[90vh] overflow-y-auto p-5 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-borderTight pb-3">
         <h3 id="profile-modal-title" class="font-display font-bold text-lg text-white">Gamer Profile & Watchlist</h3>
-        <button onclick="closeModal('profile-modal')" class="p-1 rounded bg-obsidian border border-borderTight text-slate-400 hover:text-white">
+        <button type="button" onclick="closeModal('profile-modal')" class="p-1 rounded bg-obsidian border border-borderTight text-slate-400 hover:text-white">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -1150,7 +1168,7 @@
           <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-cyanAccent">PROF 106: Search Engine Optimization Audit</span>
           <h3 class="font-display font-bold text-lg text-white mt-0.5">GAMEXIS Live SEO, Semantic URLs & JSON-LD Schema</h3>
         </div>
-        <button onclick="closeModal('seo-modal')" class="p-1 rounded bg-obsidian border border-borderTight text-slate-400 hover:text-white">
+        <button type="button" onclick="closeModal('seo-modal')" class="p-1 rounded bg-obsidian border border-borderTight text-slate-400 hover:text-white">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -1184,7 +1202,7 @@
       <div class="space-y-1.5">
         <div class="flex items-center justify-between">
           <p class="text-[11px] font-mono uppercase text-slate-400">Active &lt;script type="application/ld+json"&gt;</p>
-          <button onclick="copyJsonLd()" class="text-xs text-cyanAccent hover:underline flex items-center gap-1">
+          <button type="button" onclick="copyJsonLd()" class="text-xs text-cyanAccent hover:underline flex items-center gap-1">
             <i data-lucide="copy" class="w-3.5 h-3.5"></i>
             <span>Copy JSON-LD</span>
           </button>
@@ -1476,12 +1494,56 @@
     state.clipSpeed = state.clipSpeed || 1;
     state.clipSoundEnabled = Boolean(state.clipSoundEnabled);
     state.gameClipMedia = state.gameClipMedia || {};
+
+    const BUILTIN_GAME_MP4_CLIPS = {
+      mlbb: [
+        './mlbb.mp4',
+        'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4'
+      ],
+      valorant: [
+        './valorant.mp4',
+        'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4'
+      ],
+      cs2: [
+        './cs2.mp4',
+        'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4'
+      ],
+      lol: [
+        './lol.mp4',
+        'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4'
+      ],
+      dota2: [
+        './dota.mp4',
+        'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4'
+      ]
+    };
+
+    function getDefaultMp4ForGame(gameKey, clipIdx = 0) {
+      const k = resolveClipGameKey(gameKey);
+      const list = BUILTIN_GAME_MP4_CLIPS[k] || BUILTIN_GAME_MP4_CLIPS.mlbb;
+      return list[Math.abs(clipIdx) % list.length];
+    }
+
+    function handleClipVideoError(videoEl, gameKey, clipIdx = 0) {
+      if (!videoEl) return;
+      const k = resolveClipGameKey(gameKey);
+      const list = BUILTIN_GAME_MP4_CLIPS[k] || BUILTIN_GAME_MP4_CLIPS.mlbb;
+      const currentSrc = videoEl.getAttribute('src') || '';
+      const nextFallback = list.find(src => src !== currentSrc);
+      if (nextFallback && !videoEl.dataset.fallbackTried) {
+        videoEl.dataset.fallbackTried = '1';
+        videoEl.src = nextFallback;
+        enforceUntouchableVideos();
+      }
+    }
+
     ['mlbb', 'valorant', 'lol', 'cs2', 'dota2'].forEach(k => {
-      state.gameClipMedia[k] = state.gameClipMedia[k] || {
-        mode: state.clipSourceMode || 'synth',
-        streamUrl: k === 'mlbb' ? (state.customStreamUrl || '') : '',
-        localUrl: '',
-        localName: ''
+      const existing = state.gameClipMedia[k];
+      state.gameClipMedia[k] = {
+        mode: (existing && existing.mode) || 'local',
+        streamUrl: (existing && existing.streamUrl) || (k === 'mlbb' ? (state.customStreamUrl || '') : ''),
+        localUrl: (existing && existing.localUrl && !existing.localUrl.startsWith('blob:')) ? existing.localUrl : getDefaultMp4ForGame(k, 0),
+        localName: (existing && existing.localName && !existing.localName.startsWith('blob:')) ? existing.localName : `${k === 'dota2' ? 'dota' : k}.mp4`
       };
     });
     localStorage.setItem('gamexis_escharts_v1', JSON.stringify(state));
@@ -1490,13 +1552,28 @@
       const k = resolveClipGameKey(gameKey);
       state.gameClipMedia = state.gameClipMedia || {};
       if (!state.gameClipMedia[k]) {
-        state.gameClipMedia[k] = { mode: 'synth', streamUrl: '', localUrl: '', localName: '' };
+        state.gameClipMedia[k] = {
+          mode: 'local',
+          streamUrl: '',
+          localUrl: getDefaultMp4ForGame(k, state.activeClipIndex),
+          localName: `builtin-${k}-clip.mp4`
+        };
+      } else if (!state.gameClipMedia[k].localUrl) {
+        state.gameClipMedia[k].localUrl = getDefaultMp4ForGame(k, state.activeClipIndex);
       }
       return state.gameClipMedia[k];
     }
 
     function resetDemoData() {
       state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      ['mlbb', 'valorant', 'lol', 'cs2', 'dota2'].forEach(k => {
+        state.gameClipMedia[k] = {
+          mode: 'local',
+          streamUrl: '',
+          localUrl: getDefaultMp4ForGame(k, 0),
+          localName: `builtin-${k}-clip.mp4`
+        };
+      });
       saveState();
       renderAll();
       showToast('GAMEXIS database reset to default.', 'info');
@@ -1559,9 +1636,27 @@
     function selectHeroClipGame(gameKey) {
       state.activeClipGame = resolveClipGameKey(gameKey);
       state.activeClipIndex = 0;
+      const media = getGameMedia(state.activeClipGame);
+      if (media.mode === 'local' && (!media.localUrl || media.localUrl.startsWith('blob:'))) {
+        media.localUrl = getDefaultMp4ForGame(state.activeClipGame, 0);
+      }
       clipSynthElapsed = 0;
       saveState();
       renderLiveClipStages();
+    }
+
+    function enforceUntouchableVideos() {
+      document.querySelectorAll('video.gamexis-untouchable-video').forEach(vid => {
+        try {
+          vid.controls = false;
+          vid.removeAttribute('controls');
+          vid.muted = true;
+          vid.loop = true;
+          vid.playsInline = true;
+          const p = vid.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        } catch (e) {}
+      });
     }
 
     function buildClipPlayerHtml(gameKey, canvasId) {
@@ -1569,30 +1664,36 @@
       const media = getGameMedia(k);
       const reels = GAME_CLIP_REELS[k] || GAME_CLIP_REELS.mlbb;
       const clip = reels[state.activeClipIndex % reels.length];
+      const videoSrc = media.localUrl || getDefaultMp4ForGame(k, state.activeClipIndex);
 
       let stageMediaHtml = '';
-      if (media.mode === 'local' && media.localUrl) {
-        stageMediaHtml = `<video src="${media.localUrl}" class="w-full h-56 sm:h-72 object-cover bg-black" autoplay muted loop controls playsinline></video>`;
-      } else if (media.mode === 'embed' && media.streamUrl) {
-        stageMediaHtml = `<iframe src="${media.streamUrl}" class="w-full h-56 sm:h-72 bg-black border-0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+      if (media.mode === 'embed' && media.streamUrl) {
+        stageMediaHtml = `<iframe src="${media.streamUrl}" class="w-full h-56 sm:h-72 bg-black border-0 pointer-events-none select-none" tabindex="-1" allow="autoplay; encrypted-media"></iframe>`;
+      } else if (media.mode === 'synth') {
+        stageMediaHtml = `<canvas id="${canvasId}" class="w-full h-56 sm:h-72 block bg-[#090D14] pointer-events-none select-none"></canvas>`;
       } else {
-        stageMediaHtml = `<canvas id="${canvasId}" class="w-full h-56 sm:h-72 block bg-[#090D14]"></canvas>`;
+        stageMediaHtml = `
+          <div class="relative w-full h-56 sm:h-72 bg-black overflow-hidden select-none" oncontextmenu="return false;">
+            <video src="${videoSrc}" onerror="handleClipVideoError(this, '${k}', ${state.activeClipIndex})" class="gamexis-untouchable-video w-full h-full object-cover bg-black" autoplay muted loop playsinline disablePictureInPicture controlsList="nodownload nofullscreen noremoteplayback" tabindex="-1"></video>
+            <div class="absolute inset-0 z-10 pointer-events-auto" aria-hidden="true"></div>
+          </div>
+        `;
       }
 
       return `
-        <div>
+        <div class="select-none">
           <div class="px-4 py-2.5 bg-obsidian/80 border-b border-borderTight flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
               ${['mlbb', 'valorant', 'lol', 'cs2', 'dota2'].map(g => {
                 const v = GAME_VISUAL_THEMES[g];
                 const active = g === k;
-                return `<button onclick="selectHeroClipGame('${g}')" class="px-2.5 py-1 rounded text-[11px] font-semibold transition ${active ? 'bg-cyanAccent text-obsidian' : 'bg-card border border-borderTight text-slate-300 hover:text-white'}">${v.tag}</button>`;
+                return `<button type="button" onclick="selectHeroClipGame('${g}')" class="px-2.5 py-1 rounded text-[11px] font-semibold transition ${active ? 'bg-cyanAccent text-obsidian' : 'bg-card border border-borderTight text-slate-300 hover:text-white'}">${v.tag}</button>`;
               }).join('')}
             </div>
             <span class="text-[11px] font-mono text-slate-400 truncate">${clip.event}</span>
           </div>
           <div class="relative">${stageMediaHtml}</div>
-          <div class="px-4 py-2.5 bg-obsidian border-t border-borderTight flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="px-4 py-2.5 bg-obsidian border-t border-borderTight flex flex-wrap items-center justify-between gap-2 text-xs select-none pointer-events-none">
             <div class="flex items-center gap-2 min-w-0">
               <span class="w-2 h-2 rounded-full bg-coralAccent animate-ping shrink-0"></span>
               <span class="font-semibold text-white truncate">${clip.title}</span>
@@ -1620,6 +1721,7 @@
         modalMount.innerHTML = buildClipPlayerHtml(k, 'modal-clip-canvas');
       }
 
+      enforceUntouchableVideos();
       startClipCanvasLoop();
     }
 
@@ -1719,7 +1821,7 @@
 
       document.getElementById('game-clip-modal').classList.remove('hidden');
       renderLiveClipStages();
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     function closeGameClipModal() {
@@ -1822,24 +1924,30 @@
     }
 
     function navigate(view, subParam = null) {
-      state.activeView = view;
+      const targetView = document.getElementById(`view-${view}`) ? view : 'home';
+      state.activeView = targetView;
+
       ['home', 'esports', 'stats', 'news', 'database', 'tools', 'community', 'admin'].forEach(v => {
         const sec = document.getElementById(`view-${v}`);
-        if (sec) sec.classList.toggle('hidden', v !== view);
+        if (sec) sec.classList.toggle('hidden', v !== targetView);
       });
+
       document.querySelectorAll('.nav-btn').forEach(btn => {
-        const active = btn.getAttribute('data-nav') === view;
+        const active = btn.getAttribute('data-nav') === targetView;
         btn.classList.toggle('text-cyanAccent', active);
         btn.classList.toggle('bg-cyanAccent/10', active);
         btn.classList.toggle('text-slate-300', !active);
       });
-      if (view === 'news' && subParam) filterNewsCategory(subParam);
-      if (view === 'stats') renderStatsView();
-      if (view === 'esports') renderEsportsView();
-      if (view === 'database') renderDatabaseView();
-      if (view === 'tools') renderToolsView();
-      if (view === 'community') renderCommunityView();
-      if (view === 'admin') renderAdminView();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (targetView === 'news' && subParam) filterNewsCategory(subParam);
+      if (targetView === 'stats') renderStatsView();
+      if (targetView === 'esports') renderEsportsView();
+      if (targetView === 'database') renderDatabaseView();
+      if (targetView === 'tools') renderToolsView();
+      if (targetView === 'community') renderCommunityView();
+      if (targetView === 'admin') renderAdminView();
 
       const slugMap = {
         home: 'gamexis.gg/',
@@ -1852,10 +1960,10 @@
         admin: 'gamexis.gg/admin-cms'
       };
       const urlDisp = document.getElementById('semantic-url-display');
-      if (urlDisp) urlDisp.textContent = slugMap[view] || 'gamexis.gg/';
-      updateDynamicSeo(view);
+      if (urlDisp) urlDisp.textContent = slugMap[targetView] || 'gamexis.gg/';
+      updateDynamicSeo(targetView);
       renderLiveClipStages();
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     function setDiscipline(disc) {
@@ -1917,7 +2025,7 @@
 
       dropdown.classList.remove('hidden');
       list.innerHTML = results.length ? results.slice(0, 8).map(r => `
-        <button onclick="${r.action} clearGlobalSearch();" class="w-full text-left py-2 px-1.5 hover:bg-obsidian rounded flex items-center justify-between gap-2 text-xs">
+        <button type="button" onclick="${r.action} clearGlobalSearch();" class="w-full text-left py-2 px-1.5 hover:bg-obsidian rounded flex items-center justify-between gap-2 text-xs">
           <div class="min-w-0">
             <p class="font-semibold text-white truncate">${r.title}</p>
             <p class="text-[11px] text-slate-400 truncate">${r.sub}</p>
@@ -2043,7 +2151,7 @@
               <span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-mono font-bold ${t.status === 'LIVE' ? 'bg-coralAccent/20 text-coralAccent' : 'bg-obsidian text-slate-400'}">${t.status}</span>
             </td>
             <td class="py-2.5 px-4 text-right">
-              <button onclick="switchTournament('${t.id}'); navigate('esports');" class="px-2.5 py-1 rounded bg-obsidian border border-borderTight hover:border-cyanAccent text-cyanAccent font-semibold text-[11px]">
+              <button type="button" onclick="switchTournament('${t.id}'); navigate('esports');" class="px-2.5 py-1 rounded bg-obsidian border border-borderTight hover:border-cyanAccent text-cyanAccent font-semibold text-[11px]">
                 Bracket
               </button>
             </td>
@@ -2106,7 +2214,7 @@
         gBody.innerHTML = gamesList.map(g => `
           <tr class="ec-row">
             <td class="py-2.5 px-4">
-              <button onclick="openGameClipModal('${g.id}')" class="flex items-center gap-2.5 text-left group">
+              <button type="button" onclick="openGameClipModal('${g.id}')" class="flex items-center gap-2.5 text-left group">
                 ${renderInlineGameThumb(g.id)}
                 <span class="font-semibold text-white group-hover:text-cyanAccent transition">${g.title}</span>
               </button>
@@ -2116,7 +2224,7 @@
             <td class="py-2.5 px-3 font-mono text-slate-400">${g.releaseDate}</td>
             <td class="py-2.5 px-3 text-right font-mono font-bold text-amberAccent">${g.rating} ★</td>
             <td class="py-2.5 px-4 text-right">
-              <button onclick="openGameClipModal('${g.id}')" class="px-2.5 py-1 rounded bg-cyanAccent/10 border border-cyanAccent/30 text-cyanAccent hover:bg-cyanAccent hover:text-obsidian font-semibold text-[11px] transition">
+              <button type="button" onclick="openGameClipModal('${g.id}')" class="px-2.5 py-1 rounded bg-cyanAccent/10 border border-cyanAccent/30 text-cyanAccent hover:bg-cyanAccent hover:text-obsidian font-semibold text-[11px] transition">
                 Live Clip
               </button>
             </td>
@@ -2165,7 +2273,7 @@
               const pct = total ? Math.round((opt.votes / total) * 100) : 0;
               const voted = poll.votedIndex === idx;
               return `
-                <button onclick="votePoll('${poll.id}', ${idx})" class="w-full text-left relative overflow-hidden rounded border ${voted ? 'border-cyanAccent' : 'border-borderTight'} bg-obsidian p-2 text-xs">
+                <button type="button" onclick="votePoll('${poll.id}', ${idx})" class="w-full text-left relative overflow-hidden rounded border ${voted ? 'border-cyanAccent' : 'border-borderTight'} bg-obsidian p-2 text-xs">
                   <div class="absolute inset-y-0 left-0 bg-cyanAccent/15" style="width:${pct}%"></div>
                   <div class="relative flex justify-between">
                     <span class="${voted ? 'text-cyanAccent font-bold' : 'text-slate-200'}">${opt.label}</span>
@@ -2269,7 +2377,7 @@
         </div>
       `;
       document.getElementById('match-modal').classList.remove('hidden');
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     function sortStatsTable(by) {
@@ -2410,7 +2518,7 @@
       };
 
       document.getElementById('article-modal').classList.remove('hidden');
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     const AUTOMATED_ESPORTS_WIRE_QUEUE = [
@@ -2553,7 +2661,7 @@
       if (descEl) descEl.textContent = document.getElementById('meta-desc')?.getAttribute('content') || '';
       if (codeEl && scriptEl) codeEl.textContent = scriptEl.textContent;
       document.getElementById('seo-modal').classList.remove('hidden');
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     function copyJsonLd() {
@@ -2619,10 +2727,10 @@
               </div>
             </div>
             <div class="px-4 py-3 border-t border-borderTight flex items-center justify-between gap-2">
-              <button onclick="openGameClipModal('${g.id || g.title}')" class="px-2.5 py-1 rounded bg-cyanAccent text-obsidian font-bold text-xs hover:bg-cyanAccent/90 transition">
+              <button type="button" onclick="openGameClipModal('${g.id || g.title}')" class="px-2.5 py-1 rounded bg-cyanAccent text-obsidian font-bold text-xs hover:bg-cyanAccent/90 transition">
                 Watch Clip
               </button>
-              <button onclick="toggleFavoriteGame('${g.id}')" class="px-2.5 py-1 rounded border text-xs font-semibold transition ${isFav ? 'border-coralAccent/50 text-coralAccent bg-coralAccent/10' : 'border-borderTight text-slate-300 hover:border-cyanAccent'}">
+              <button type="button" onclick="toggleFavoriteGame('${g.id}')" class="px-2.5 py-1 rounded border text-xs font-semibold transition ${isFav ? 'border-coralAccent/50 text-coralAccent bg-coralAccent/10' : 'border-borderTight text-slate-300 hover:border-cyanAccent'}">
                 ${isFav ? 'Favorited ♥' : '+ Favorite'}
               </button>
             </div>
@@ -2662,7 +2770,7 @@
                 <p class="font-semibold text-xs sm:text-sm text-white mt-0.5">${r.title}</p>
                 <span class="text-[11px] text-slate-400">${r.genre}</span>
               </div>
-              <button onclick="toggleWatchlist('${r.id}', '${r.title.replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 rounded border text-xs font-semibold shrink-0 transition ${saved ? 'border-emeraldAccent text-emeraldAccent bg-emeraldAccent/10' : 'border-borderTight text-slate-300 hover:border-cyanAccent'}">
+              <button type="button" onclick="toggleWatchlist('${r.id}', '${r.title.replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 rounded border text-xs font-semibold shrink-0 transition ${saved ? 'border-emeraldAccent text-emeraldAccent bg-emeraldAccent/10' : 'border-borderTight text-slate-300 hover:border-cyanAccent'}">
                 ${saved ? 'Reminded ✓' : 'Remind Me'}
               </button>
             </div>
@@ -2818,7 +2926,7 @@
           <h3 class="font-display font-bold text-base text-white">${th.title}</h3>
           <p class="text-xs text-slate-300 leading-relaxed">${th.body}</p>
           <div class="flex items-center gap-3 pt-1">
-            <button onclick="toggleThreadLike('${th.id}')" class="px-2.5 py-1 rounded border text-xs font-semibold transition ${th.liked ? 'border-cyanAccent text-cyanAccent bg-cyanAccent/10' : 'border-borderTight text-slate-300'}">
+            <button type="button" onclick="toggleThreadLike('${th.id}')" class="px-2.5 py-1 rounded border text-xs font-semibold transition ${th.liked ? 'border-cyanAccent text-cyanAccent bg-cyanAccent/10' : 'border-borderTight text-slate-300'}">
               ▲ Upvote (${th.likes})
             </button>
             <span class="text-xs text-slate-400">${th.comments.length} Replies</span>
@@ -2850,7 +2958,7 @@
                 const pct = total ? Math.round((opt.votes / total) * 100) : 0;
                 const voted = poll.votedIndex === idx;
                 return `
-                  <button onclick="votePoll('${poll.id}', ${idx})" class="w-full text-left relative overflow-hidden rounded border ${voted ? 'border-cyanAccent' : 'border-borderTight'} bg-obsidian p-2 text-xs">
+                  <button type="button" onclick="votePoll('${poll.id}', ${idx})" class="w-full text-left relative overflow-hidden rounded border ${voted ? 'border-cyanAccent' : 'border-borderTight'} bg-obsidian p-2 text-xs">
                     <div class="absolute inset-y-0 left-0 bg-cyanAccent/15" style="width:${pct}%"></div>
                     <div class="relative flex justify-between">
                       <span class="${voted ? 'text-cyanAccent font-bold' : 'text-slate-200'}">${opt.label}</span>
@@ -2875,7 +2983,7 @@
             </div>
           </div>
           <p class="text-xs text-slate-400">${state.currentUser.bio}</p>
-          <button onclick="openProfileDrawer()" class="w-full py-1.5 rounded bg-obsidian border border-borderTight hover:border-cyanAccent text-xs text-cyanAccent font-semibold">
+          <button type="button" onclick="openProfileDrawer()" class="w-full py-1.5 rounded bg-obsidian border border-borderTight hover:border-cyanAccent text-xs text-cyanAccent font-semibold">
             Manage Profile & Watchlist (${state.currentUser.watchlist.length})
           </button>
         `;
@@ -2970,12 +3078,12 @@
           <div class="bg-obsidian border border-borderTight rounded p-2 flex items-center justify-between gap-2 text-xs">
             <span class="font-semibold text-white truncate">${m.tagA} vs ${m.tagB}</span>
             <div class="flex items-center gap-1.5 font-mono">
-              <button onclick="adminAdjustMatchScore('${m.id}', 'A', -1)" class="px-1.5 py-0.5 bg-card rounded text-slate-300">-</button>
+              <button type="button" onclick="adminAdjustMatchScore('${m.id}', 'A', -1)" class="px-1.5 py-0.5 bg-card rounded text-slate-300">-</button>
               <span class="text-cyanAccent font-bold">${m.scoreA}:${m.scoreB}</span>
-              <button onclick="adminAdjustMatchScore('${m.id}', 'A', 1)" class="px-1.5 py-0.5 bg-card rounded text-slate-300">+</button>
+              <button type="button" onclick="adminAdjustMatchScore('${m.id}', 'A', 1)" class="px-1.5 py-0.5 bg-card rounded text-slate-300">+</button>
               <span class="text-slate-600">|</span>
-              <button onclick="adminAdjustMatchScore('${m.id}', 'B', -1)" class="px-1.5 py-0.5 bg-card rounded text-slate-300">-</button>
-              <button onclick="adminAdjustMatchScore('${m.id}', 'B', 1)" class="px-1.5 py-0.5 bg-card rounded text-slate-300">+</button>
+              <button type="button" onclick="adminAdjustMatchScore('${m.id}', 'B', -1)" class="px-1.5 py-0.5 bg-card rounded text-slate-300">-</button>
+              <button type="button" onclick="adminAdjustMatchScore('${m.id}', 'B', 1)" class="px-1.5 py-0.5 bg-card rounded text-slate-300">+</button>
             </div>
           </div>
         `).join('');
@@ -2984,7 +3092,8 @@
       const sel = document.getElementById('admin-clip-game-select');
       const statusLbl = document.getElementById('admin-clip-status-label');
       if (sel && statusLbl) {
-        const key = resolveClipGameKey(sel.value || state.activeClipGame);
+        sel.value = resolveClipGameKey(state.activeClipGame);
+        const key = resolveClipGameKey(sel.value);
         const media = getGameMedia(key);
         statusLbl.textContent = media.mode === 'local'
           ? `Active (${key.toUpperCase()}): Local MP4 (${media.localName || 'Uploaded'})`
@@ -3002,7 +3111,7 @@
             <td class="py-2.5 px-3 font-mono text-cyanAccent">${th.tag}</td>
             <td class="py-2.5 px-3 font-mono text-slate-400">${th.likes} likes • ${th.comments.length} replies</td>
             <td class="py-2.5 px-4 text-right">
-              <button onclick="adminDeleteThread('${th.id}')" class="px-2.5 py-1 rounded bg-coralAccent/15 text-coralAccent hover:bg-coralAccent hover:text-white text-[11px] font-semibold transition">
+              <button type="button" onclick="adminDeleteThread('${th.id}')" class="px-2.5 py-1 rounded bg-coralAccent/15 text-coralAccent hover:bg-coralAccent hover:text-white text-[11px] font-semibold transition">
                 Delete
               </button>
             </td>
@@ -3053,14 +3162,14 @@
             ${savedArticles.length ? savedArticles.map(a => `
               <div class="bg-obsidian border border-borderTight rounded p-2.5 flex items-center justify-between text-xs">
                 <span class="text-white font-semibold">${a.title}</span>
-                <button onclick="openArticleModal('${a.id}'); closeModal('profile-modal');" class="text-cyanAccent hover:underline">Open</button>
+                <button type="button" onclick="openArticleModal('${a.id}'); closeModal('profile-modal');" class="text-cyanAccent hover:underline">Open</button>
               </div>
             `).join('') : '<p class="text-xs text-slate-400">No bookmarked articles yet.</p>'}
           </div>
         `;
       }
       document.getElementById('profile-modal').classList.remove('hidden');
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     // ---------------------------------------------------------
@@ -3072,6 +3181,7 @@
 
     function showToast(message, type = 'info') {
       const container = document.getElementById('toast-container');
+      if (!container) return;
       const toast = document.createElement('div');
       const borderClass = type === 'success' ? 'border-emeraldAccent' : 'border-cyanAccent';
       toast.className = `pointer-events-auto bg-card border ${borderClass} px-3.5 py-2 rounded-md shadow-xl text-xs font-semibold flex items-center gap-2 transition`;
@@ -3096,7 +3206,7 @@
       renderCommunityView();
       renderAdminView();
       renderLiveClipStages();
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -3109,6 +3219,7 @@
       document.body.appendChild(picker);
       renderAll();
       startAutomatedNewsEngine();
+      setInterval(enforceUntouchableVideos, 1500);
     });
   </script>
 </body>
