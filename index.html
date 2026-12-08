@@ -168,11 +168,11 @@
 
         <!-- Desktop Horizontal Nav (All 8 Pillars) -->
         <nav class="hidden xl:flex items-center gap-0.5" id="desktop-nav">
-          <button type="button" data-nav="home" onclick="navigate('home')" class="nav-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-cyanAccent bg-cyanAccent/10 transition">Overview</button>
-          <button type="button" data-nav="esports" onclick="navigate('esports')" class="nav-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white hover:bg-card transition">Tournaments & Brackets</button>
-          <button type="button" data-nav="stats" onclick="navigate('stats')" class="nav-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white hover:bg-card transition">Rankings & Stats</button>
+          <button type="button" data-nav="home" onclick="navigate('home')" class="nav-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-cyanAccent bg-cyanAccent/10 transition">Home</button>
           <button type="button" data-nav="news" onclick="navigate('news', 'ALL')" class="nav-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white hover:bg-card transition">News & Guides</button>
-          <button type="button" data-nav="database" onclick="navigate('database', 'catalog')" class="nav-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white hover:bg-card transition">Game Database</button>
+          <button type="button" data-nav="database" onclick="navigate('database', 'catalog')" class="nav-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white hover:bg-card transition">Games</button>
+          <button type="button" data-nav="esports" onclick="navigate('esports')" class="nav-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white hover:bg-card transition">Esports</button>
+          <button type="button" data-nav="stats" onclick="navigate('stats')" class="nav-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white hover:bg-card transition">Rankings & Stats</button>
           <button type="button" data-nav="community" onclick="navigate('community')" class="nav-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white hover:bg-card transition">Community</button>
           <button type="button" data-nav="tools" onclick="navigate('tools')" class="nav-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-slate-300 hover:text-white hover:bg-card transition">Gaming Tools</button>
           <button type="button" data-nav="admin" onclick="navigate('admin')" class="nav-btn px-2.5 py-1.5 rounded-md text-xs font-semibold text-amberAccent hover:bg-amberAccent/10 transition flex items-center gap-1">
@@ -184,7 +184,7 @@
 
       <!-- Right: Quick Search + Spoiler Shield + Notifs + SEO Inspector + Profile -->
       <div class="flex items-center gap-2 shrink-0">
-        <!-- Global Quick-Search Dropdown -->
+        <!-- Global Multi-Filter Search Dropdown -->
         <div class="relative hidden md:block w-52 lg:w-64">
           <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2"></i>
           <input
@@ -192,23 +192,40 @@
             id="global-search-input"
             oninput="handleGlobalSearch()"
             onfocus="handleGlobalSearch()"
-            placeholder="Search tournaments, teams, games..."
+            placeholder="Search by game, news, date..."
             class="w-full bg-card border border-borderTight focus:border-cyanAccent rounded-md pl-8 pr-6 py-1.5 text-xs text-white placeholder-slate-400 focus:outline-none transition"
           />
           <button type="button" id="clear-search-btn" onclick="clearGlobalSearch()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
             <i data-lucide="x" class="w-3 h-3"></i>
           </button>
 
-          <!-- Instant Search Dropdown Panel -->
-          <div id="global-search-dropdown" class="hidden absolute right-0 mt-1.5 w-96 bg-card border border-borderSubtle rounded-lg shadow-2xl p-3 z-50">
-            <div class="flex items-center justify-between pb-2 mb-2 border-b border-borderTight text-[11px]">
-              <span class="font-semibold text-slate-300">Instant Index Search</span>
-              <select id="search-type-filter" onchange="handleGlobalSearch()" class="bg-obsidian border border-borderTight rounded px-1.5 py-0.5 text-[11px] text-cyanAccent focus:outline-none">
-                <option value="ALL">All Types</option>
+          <!-- Instant Multi-Filter Search Dropdown Panel (Game, Category, Date) -->
+          <div id="global-search-dropdown" class="hidden absolute right-0 mt-1.5 w-[26rem] max-w-[92vw] bg-card border border-borderSubtle rounded-lg shadow-2xl p-3 z-50 space-y-2.5">
+            <div class="flex items-center justify-between pb-2 border-b border-borderTight text-[11px]">
+              <span class="font-semibold text-slate-300">Multi-Filter Search</span>
+              <button type="button" onclick="clearGlobalSearch()" class="text-[11px] text-cyanAccent hover:underline">Close</button>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+              <select id="search-game-filter" onchange="handleGlobalSearch()" class="bg-obsidian border border-borderTight rounded px-1.5 py-1 text-slate-200 focus:border-cyanAccent focus:outline-none">
+                <option value="ALL">All Games</option>
+                <option value="VALORANT">VALORANT</option>
+                <option value="MLBB">MLBB</option>
+                <option value="CS2">CS2</option>
+                <option value="LoL">LoL</option>
+                <option value="Dota 2">Dota 2</option>
+              </select>
+              <select id="search-type-filter" onchange="handleGlobalSearch()" class="bg-obsidian border border-borderTight rounded px-1.5 py-1 text-cyanAccent focus:border-cyanAccent focus:outline-none">
+                <option value="ALL">All Categories</option>
                 <option value="Tournament">Tournaments</option>
                 <option value="Team/Player">Teams & Pros</option>
                 <option value="Game">Games</option>
                 <option value="Article">News & Guides</option>
+              </select>
+              <select id="search-date-filter" onchange="handleGlobalSearch()" class="bg-obsidian border border-borderTight rounded px-1.5 py-1 text-slate-200 focus:border-cyanAccent focus:outline-none">
+                <option value="ALL">Any Date</option>
+                <option value="TODAY">Today / Live</option>
+                <option value="WEEK">This Week</option>
+                <option value="2026">2026 Season</option>
               </select>
             </div>
             <div id="global-search-list" class="max-h-72 overflow-y-auto divide-y divide-borderTight"></div>
@@ -282,13 +299,13 @@
 
     <!-- Tablet / Mobile Quick Section Strip -->
     <div class="xl:hidden bg-obsidian border-t border-borderTight px-3 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs">
-      <button type="button" onclick="navigate('home')" class="px-2.5 py-1 rounded bg-card border border-borderTight text-slate-200 shrink-0">Overview</button>
-      <button type="button" onclick="navigate('esports')" class="px-2.5 py-1 rounded bg-card border border-borderTight text-slate-200 shrink-0">Brackets</button>
-      <button type="button" onclick="navigate('stats')" class="px-2.5 py-1 rounded bg-card border border-borderTight text-slate-200 shrink-0">Rankings & Stats</button>
+      <button type="button" onclick="navigate('home')" class="px-2.5 py-1 rounded bg-card border border-borderTight text-slate-200 shrink-0">Home</button>
       <button type="button" onclick="navigate('news', 'ALL')" class="px-2.5 py-1 rounded bg-card border border-borderTight text-slate-200 shrink-0">News & Guides</button>
-      <button type="button" onclick="navigate('database', 'catalog')" class="px-2.5 py-1 rounded bg-card border border-borderTight text-slate-200 shrink-0">Game DB</button>
-      <button type="button" onclick="navigate('tools')" class="px-2.5 py-1 rounded bg-card border border-borderTight text-slate-200 shrink-0">Tools</button>
+      <button type="button" onclick="navigate('database', 'catalog')" class="px-2.5 py-1 rounded bg-card border border-borderTight text-slate-200 shrink-0">Games</button>
+      <button type="button" onclick="navigate('esports')" class="px-2.5 py-1 rounded bg-card border border-borderTight text-slate-200 shrink-0">Esports</button>
+      <button type="button" onclick="navigate('stats')" class="px-2.5 py-1 rounded bg-card border border-borderTight text-slate-200 shrink-0">Rankings & Stats</button>
       <button type="button" onclick="navigate('community')" class="px-2.5 py-1 rounded bg-card border border-borderTight text-slate-200 shrink-0">Community</button>
+      <button type="button" onclick="navigate('tools')" class="px-2.5 py-1 rounded bg-card border border-borderTight text-slate-200 shrink-0">Tools</button>
       <button type="button" onclick="navigate('admin')" class="px-2.5 py-1 rounded bg-amberAccent/10 border border-amberAccent/30 text-amberAccent shrink-0">Admin CMS</button>
     </div>
   </header>
@@ -314,8 +331,8 @@
               <span class="px-2 py-0.5 rounded bg-cyanAccent/10 text-cyanAccent font-mono text-[11px] font-semibold">LIVE ANALYTICS & MEDIA PORTAL</span>
               <span id="active-disc-badge" class="px-2 py-0.5 rounded bg-obsidian border border-borderTight text-slate-300 font-mono text-[11px]">Scope: All Disciplines</span>
             </div>
-            <h1 class="font-display font-bold text-xl sm:text-2xl text-white mt-1.5">GAMEXIS — Esports & Gaming Intelligence Hub</h1>
-            <p class="text-xs text-slate-400 mt-0.5">Real-time tournament viewership & brackets, team/player performance rankings, structured game database, and community intelligence.</p>
+            <h1 class="font-display font-bold text-xl sm:text-2xl text-white mt-1.5">GAMEXIS — All-in-One Gaming News, Esports Tracker & Community Hub</h1>
+            <p class="text-xs text-slate-400 mt-0.5">Unified gaming journalism, interactive tournament brackets & player stats, structured game database, and community forums.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <button type="button" onclick="navigate('esports')" class="px-3 py-1.5 rounded-md bg-cyanAccent text-obsidian font-semibold text-xs hover:bg-cyanAccent/90 transition flex items-center gap-1.5">
@@ -393,14 +410,15 @@
 
           <!-- TABLE 3: Game Database & Popular Titles -->
           <div class="bg-card border border-borderTight rounded-lg overflow-hidden">
-            <div class="px-4 py-3 border-b border-borderTight flex items-center justify-between gap-2">
+            <div class="px-4 py-3 border-b border-borderTight flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
                 <i data-lucide="database" class="w-4 h-4 text-emeraldAccent"></i>
                 <h2 class="font-display font-bold text-sm uppercase tracking-wider text-white">Game Database & Popular Titles</h2>
               </div>
-              <div class="flex items-center gap-3">
-                <button type="button" onclick="navigate('tools')" class="text-xs text-slate-300 hover:text-cyanAccent transition">Compare Tool</button>
-                <button type="button" onclick="navigate('database', 'catalog')" class="text-xs font-semibold text-cyanAccent hover:underline">Full Catalog →</button>
+              <div class="flex items-center gap-3 text-xs">
+                <button type="button" onclick="navigate('tools'); switchToolsTab('calendar');" class="text-slate-300 hover:text-cyanAccent transition">Release Calendar</button>
+                <button type="button" onclick="navigate('tools'); switchToolsTab('compare');" class="text-slate-300 hover:text-cyanAccent transition">Compare Tool</button>
+                <button type="button" onclick="navigate('database', 'catalog')" class="font-semibold text-cyanAccent hover:underline">Full Catalog →</button>
               </div>
             </div>
             <div class="overflow-x-auto">
@@ -718,6 +736,31 @@
       <div id="db-live-clip-stage" class="bg-card border border-borderTight rounded-lg overflow-hidden"></div>
 
       <div id="db-catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- Integrated 2026–2027 Release Calendar & Glossary inside Game Database -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 bg-card border border-borderTight rounded-lg p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display font-bold text-sm uppercase tracking-wider text-white flex items-center gap-2">
+              <i data-lucide="calendar" class="w-4 h-4 text-cyanAccent"></i>
+              <span>2026–2027 Release Calendar</span>
+            </h2>
+            <button type="button" onclick="navigate('tools'); switchToolsTab('calendar');" class="text-[11px] text-cyanAccent hover:underline font-semibold">Full Tool →</button>
+          </div>
+          <div id="db-release-calendar-preview" class="space-y-2.5"></div>
+        </div>
+
+        <div class="lg:col-span-6 bg-card border border-borderTight rounded-lg p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display font-bold text-sm uppercase tracking-wider text-white flex items-center gap-2">
+              <i data-lucide="book-marked" class="w-4 h-4 text-emeraldAccent"></i>
+              <span>Quick Esports & Gaming Glossary</span>
+            </h2>
+            <button type="button" onclick="navigate('tools'); switchToolsTab('glossary');" class="text-[11px] text-cyanAccent hover:underline font-semibold">All Terms →</button>
+          </div>
+          <div id="db-glossary-preview" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+      </div>
     </section>
 
     <!-- ========================================================= -->
@@ -1011,7 +1054,7 @@
       <div class="flex items-center gap-2">
         <span class="w-6 h-6 rounded bg-cyanAccent text-obsidian font-display font-bold flex items-center justify-center text-xs">G</span>
         <span class="font-display font-bold text-white">GAMEXIS</span>
-        <span>— Esports Analytics, Tournament Tracker & Gaming Hub</span>
+        <span>— All-in-One Gaming News, Esports Tracker & Community Hub</span>
       </div>
       <div class="flex flex-wrap items-center gap-3">
         <button type="button" onclick="openSeoModal()" class="text-cyanAccent hover:underline font-medium flex items-center gap-1">
@@ -1055,10 +1098,16 @@
           <i data-lucide="bookmark" class="w-3.5 h-3.5 text-cyanAccent"></i>
           <span>Save to Watchlist</span>
         </button>
-        <button type="button" onclick="openSeoModal()" class="px-3 py-1.5 rounded-md bg-cyanAccent/10 border border-cyanAccent/30 text-xs font-semibold text-cyanAccent flex items-center gap-1.5">
-          <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
-          <span>Inspect NewsArticle JSON-LD</span>
-        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="modal-hub-link-btn" class="px-3 py-1.5 rounded-md bg-emeraldAccent/10 border border-emeraldAccent/30 text-xs font-semibold text-emeraldAccent flex items-center gap-1.5">
+            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+            <span>Topic Hub →</span>
+          </button>
+          <button type="button" onclick="openSeoModal()" class="px-3 py-1.5 rounded-md bg-cyanAccent/10 border border-cyanAccent/30 text-xs font-semibold text-cyanAccent flex items-center gap-1.5">
+            <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
+            <span>Inspect NewsArticle JSON-LD</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -1114,7 +1163,7 @@
     </div>
   </div>
 
-  <!-- 3. Gamer Profile & Login Modal -->
+  <!-- 3. Gamer Profile, Login/Register & Watchlist Modal -->
   <div id="profile-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-card border border-borderSubtle rounded-lg max-w-xl w-full max-h-[90vh] overflow-y-auto p-5 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-borderTight pb-3">
@@ -1243,7 +1292,7 @@
         favoriteGames: ['valorant', 'mlbb', 'cs2'],
         watchlist: ['art-1', 'art-3'],
         activityLog: [
-          'Voted in "Best Esports Player of 2026" poll',
+          'Voted in "Most Exciting Esports Event Right Now?" poll',
           'Bookmarked "Patch 8.11: VALORANT Duelist Changes"',
           'Initialized GAMEXIS Analytics Hub'
         ]
@@ -1326,6 +1375,7 @@
         {
           id: 'art-1',
           slug: '/guides/valorant-patch-8-11-duelist-changes',
+          hubSlug: '/games/valorant',
           title: 'Patch 8.11: VALORANT Duelist Changes & Iso Buffs Explained',
           game: 'VALORANT',
           category: 'Patch Notes',
@@ -1339,6 +1389,7 @@
         {
           id: 'art-2',
           slug: '/guides/mlbb-roam-rotation-tier-list',
+          hubSlug: '/games/mobile-legends-bang-bang',
           title: 'MLBB Season 35 Roam Rotation Guide & S-Tier Builds',
           game: 'MLBB',
           category: 'Strategy Guide',
@@ -1352,6 +1403,7 @@
         {
           id: 'art-3',
           slug: '/tournaments/msc-2026-playoff-preview',
+          hubSlug: '/tournaments/msc-2026',
           title: 'MSC 2026 Playoff Bracket Locked: FNATIC ONIC Faces Falcons AP.Bren',
           game: 'MLBB',
           category: 'Esports Updates',
@@ -1365,6 +1417,7 @@
         {
           id: 'art-4',
           slug: '/guides/cs2-utility-lineups-mirage-ancient',
+          hubSlug: '/games/counter-strike-2',
           title: 'CS2 Essential Smoke & Molotov Lineups for Mirage and Ancient',
           game: 'CS2',
           category: 'Strategy Guide',
@@ -1378,6 +1431,7 @@
         {
           id: 'art-5',
           slug: '/news/lol-worlds-2026-swiss-stage-format',
+          hubSlug: '/games/league-of-legends',
           title: 'T1 & Gen.G Headline League of Legends 2026 International Power Rankings',
           game: 'LoL',
           category: 'Esports Updates',
@@ -1505,6 +1559,16 @@
     state.clipSpeed = state.clipSpeed || 1;
     state.clipSoundEnabled = Boolean(state.clipSoundEnabled);
     state.gameClipMedia = state.gameClipMedia || {};
+    state.currentUser = Object.assign({}, DEFAULT_STATE.currentUser, state.currentUser || {});
+    state.currentUser.activityLog = Array.isArray(state.currentUser.activityLog) ? state.currentUser.activityLog : [...DEFAULT_STATE.currentUser.activityLog];
+    state.currentUser.watchlist = Array.isArray(state.currentUser.watchlist) ? state.currentUser.watchlist : [...DEFAULT_STATE.currentUser.watchlist];
+    state.currentUser.favoriteGames = Array.isArray(state.currentUser.favoriteGames) ? state.currentUser.favoriteGames : [...DEFAULT_STATE.currentUser.favoriteGames];
+
+    function recordActivity(entry) {
+      if (!entry) return;
+      state.currentUser.activityLog.unshift(`${entry} (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`);
+      state.currentUser.activityLog = state.currentUser.activityLog.slice(0, 12);
+    }
 
     const BUILTIN_GAME_MP4_CLIPS = {
       mlbb: [
@@ -1533,19 +1597,6 @@
       const k = resolveClipGameKey(gameKey);
       const list = BUILTIN_GAME_MP4_CLIPS[k] || BUILTIN_GAME_MP4_CLIPS.mlbb;
       return list[Math.abs(clipIdx) % list.length];
-    }
-
-    function handleClipVideoError(videoEl, gameKey, clipIdx = 0) {
-      if (!videoEl) return;
-      const k = resolveClipGameKey(gameKey);
-      const list = BUILTIN_GAME_MP4_CLIPS[k] || BUILTIN_GAME_MP4_CLIPS.mlbb;
-      const currentSrc = videoEl.getAttribute('src') || '';
-      const nextFallback = list.find(src => src !== currentSrc);
-      if (nextFallback && !videoEl.dataset.fallbackTried) {
-        videoEl.dataset.fallbackTried = '1';
-        videoEl.src = nextFallback;
-        enforceUntouchableVideos();
-      }
     }
 
     ['mlbb', 'valorant', 'lol', 'cs2', 'dota2'].forEach(k => {
@@ -1624,26 +1675,6 @@
       `;
     }
 
-    const GAME_CLIP_REELS = {
-      mlbb: [
-        { title: 'MLBB Lord Clash & Montage Clip', event: 'MSC 2026 Semifinals • FNATIC ONIC vs Falcons AP.Bren', log: 'Kairi (Ling) dashes into Lord pit for 3-man wipeout', accent: '#10B981' },
-        { title: 'MLBB Turtle Contest & Roam Setup', event: 'MPL PH S14 • River Control Highlight', log: 'Tigreal Sacred Hammer setup secures 2:00 Turtle', accent: '#00E5FF' }
-      ],
-      valorant: [
-        { title: 'VALORANT Ascent 1v3 Spike Clutch', event: 'VCT Pacific Stage 2 • Paper Rex vs Gen.G', log: 'f0rsakeN Iso Double Tap entries A-Site', accent: '#FF4655' },
-        { title: 'VALORANT Lotus Retake Execution', event: 'VCT Pacific Playoffs • Map 3 Decider', log: 'Full utility combo clears C-Mound', accent: '#00E5FF' }
-      ],
-      cs2: [
-        { title: 'CS2 Mirage A-Site Retake Clip', event: 'CS2 Major 2026 • Team Spirit vs NAVI', log: 'donk AK-47 4K spray transfer on Ticket Booth', accent: '#F59E0B' }
-      ],
-      lol: [
-        { title: 'LoL Elder Dragon Teamfight Clip', event: 'LCK Regional Gauntlet • T1 vs Gen.G', log: 'Faker Azir 4-man Shurima Shuffle at river choke', accent: '#3B82F6' }
-      ],
-      dota2: [
-        { title: 'Dota 2 Roshan Pit Teamfight Clip', event: 'ESL One Bangkok 2026 • Team Liquid vs OG', log: 'Aegis snatch and 5-man combo at Roshan pit', accent: '#A855F7' }
-      ]
-    };
-
     function handleClipVideoError(videoEl, gameKey, clipIdx = 0) {
       if (!videoEl) return;
       const k = resolveClipGameKey(gameKey);
@@ -1702,21 +1733,18 @@
       const media = getGameMedia(k);
       const videoSrc = media.localUrl || getDefaultMp4ForGame(k, state.activeClipIndex);
 
-      let stageMediaHtml = '';
       if (media.mode === 'embed' && media.streamUrl) {
-        stageMediaHtml = `<iframe src="${media.streamUrl}" class="w-full h-56 sm:h-72 bg-black border-0 pointer-events-none select-none" tabindex="-1" allow="autoplay; encrypted-media"></iframe>`;
-      } else if (media.mode === 'synth') {
-        stageMediaHtml = `<canvas id="${canvasId}" class="w-full h-56 sm:h-72 bg-[#090D14] block pointer-events-none select-none"></canvas>`;
-      } else {
-        stageMediaHtml = `
-          <div class="relative w-full h-56 sm:h-72 bg-black overflow-hidden select-none" oncontextmenu="return false;">
-            <video src="${videoSrc}" onloadedmetadata="this.muted=true;this.play().catch(()=>{})" oncanplay="this.muted=true;this.play().catch(()=>{})" onerror="handleClipVideoError(this, '${k}', ${state.activeClipIndex})" class="gamexis-untouchable-video w-full h-full object-cover bg-black" autoplay muted loop playsinline webkit-playsinline preload="auto" disablePictureInPicture controlsList="nodownload nofullscreen noremoteplayback" tabindex="-1"></video>
-            <div class="absolute inset-0 z-10 pointer-events-auto" aria-hidden="true"></div>
-          </div>
-        `;
+        return `<iframe src="${media.streamUrl}" class="w-full h-56 sm:h-72 bg-black border-0 pointer-events-none select-none" tabindex="-1" allow="autoplay; encrypted-media"></iframe>`;
       }
-
-      return stageMediaHtml;
+      if (media.mode === 'synth') {
+        return `<canvas id="${canvasId}" class="w-full h-56 sm:h-72 bg-[#090D14] block pointer-events-none select-none"></canvas>`;
+      }
+      return `
+        <div class="relative w-full h-56 sm:h-72 bg-black overflow-hidden select-none" oncontextmenu="return false;">
+          <video src="${videoSrc}" onloadedmetadata="this.muted=true;this.play().catch(()=>{})" oncanplay="this.muted=true;this.play().catch(()=>{})" onerror="handleClipVideoError(this, '${k}', ${state.activeClipIndex})" class="gamexis-untouchable-video w-full h-full object-cover bg-black" autoplay muted loop playsinline webkit-playsinline preload="auto" disablePictureInPicture controlsList="nodownload nofullscreen noremoteplayback" tabindex="-1"></video>
+          <div class="absolute inset-0 z-10 pointer-events-auto" aria-hidden="true"></div>
+        </div>
+      `;
     }
 
     function drawGifStyleClipCanvas(canvas, gameKey, t) {
@@ -1735,14 +1763,12 @@
       const v = resolveGameVisual(gameKey);
       const accent = v.color || '#00E5FF';
 
-      // Dark looping background
       const bgGrad = ctx.createRadialGradient(w * 0.5, h * 0.5, w * 0.04, w * 0.5, h * 0.5, w * 0.65);
       bgGrad.addColorStop(0, '#131C2B');
       bgGrad.addColorStop(1, '#070A0F');
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, w, h);
 
-      // Subtle animated grid
       const gridStep = Math.max(24, Math.floor(28 * dpr));
       const offsetX = (t * 26 * dpr) % gridStep;
       const offsetY = (t * 14 * dpr) % gridStep;
@@ -1761,7 +1787,6 @@
         ctx.stroke();
       }
 
-      // Looping animated motion rings & sweeping scanner beam
       const cx = w * 0.5;
       const cy = h * 0.5;
       const baseR = Math.min(w, h) * 0.22;
@@ -1777,7 +1802,6 @@
         ctx.stroke();
       }
 
-      // Orbiting action nodes (GIF loop motion)
       ctx.globalAlpha = 0.9;
       for (let n = 0; n < 6; n++) {
         const angle = t * (n % 2 === 0 ? 1.6 : -1.3) + (n * Math.PI) / 3;
@@ -1792,7 +1816,6 @@
         ctx.fill();
       }
 
-      // Sweeping diagonal highlight bar
       const sweepPos = ((t * 0.35) % 1.4) - 0.2;
       const beamX = w * sweepPos;
       const beamGrad = ctx.createLinearGradient(beamX - w * 0.14, 0, beamX + w * 0.14, 0);
@@ -1848,32 +1871,6 @@
       }
 
       enforceUntouchableVideos();
-    }
-
-    function startClipCanvasLoop() {
-      if (clipAnimFrameId) {
-        cancelAnimationFrame(clipAnimFrameId);
-        clipAnimFrameId = null;
-      }
-      lastClipFrameTime = performance.now();
-
-      const step = now => {
-        const dt = Math.min(0.1, (now - lastClipFrameTime) / 1000);
-        lastClipFrameTime = now;
-        clipSynthElapsed += dt;
-
-        const k = resolveClipGameKey(state.activeClipGame);
-        ['hero-clip-canvas', 'home-stage-canvas', 'db-stage-canvas', 'modal-clip-canvas'].forEach(id => {
-          const el = document.getElementById(id);
-          if (el && el.tagName === 'CANVAS') {
-            drawGifStyleClipCanvas(el, k, clipSynthElapsed);
-          }
-        });
-
-        clipAnimFrameId = requestAnimationFrame(step);
-      };
-
-      clipAnimFrameId = requestAnimationFrame(step);
     }
 
     function openGameClipModal(gameIdOrTitle) {
@@ -2075,6 +2072,15 @@
       renderLiveClipStages();
     }
 
+    function matchesDateFilter(dateStr, filterVal) {
+      if (!filterVal || filterVal === 'ALL') return true;
+      const s = String(dateStr || '').toLowerCase();
+      if (filterVal === 'TODAY') return s.includes('today') || s.includes('just now') || s.includes('live');
+      if (filterVal === 'WEEK') return s.includes('today') || s.includes('just now') || s.includes('week') || s.includes('nov') || s.includes('dec');
+      if (filterVal === '2026') return s.includes('2026') || s.includes('today') || s.includes('week') || s.includes('just now');
+      return true;
+    }
+
     function handleGlobalSearch() {
       const input = document.getElementById('global-search-input');
       const dropdown = document.getElementById('global-search-dropdown');
@@ -2083,37 +2089,54 @@
       if (!input || !dropdown || !list) return;
 
       const q = input.value.trim().toLowerCase();
+      const gameFilter = document.getElementById('search-game-filter')?.value || 'ALL';
       const typeFilter = document.getElementById('search-type-filter')?.value || 'ALL';
-      if (clearBtn) clearBtn.classList.toggle('hidden', !q);
-      if (!q) {
+      const dateFilter = document.getElementById('search-date-filter')?.value || 'ALL';
+
+      const hasActiveCriteria = Boolean(q) || gameFilter !== 'ALL' || typeFilter !== 'ALL' || dateFilter !== 'ALL';
+      if (clearBtn) clearBtn.classList.toggle('hidden', !hasActiveCriteria);
+      if (!hasActiveCriteria) {
         dropdown.classList.add('hidden');
         return;
       }
 
       const results = [];
       state.tournamentDirectory.forEach(t => {
-        if ((typeFilter === 'ALL' || typeFilter === 'Tournament') && (t.name.toLowerCase().includes(q) || t.game.toLowerCase().includes(q))) {
-          results.push({ type: 'Tournament', title: t.name, sub: `${t.game} • ${t.prize}`, action: `switchTournament('${t.id}'); navigate('esports');` });
+        const gameMatch = gameFilter === 'ALL' || t.game === gameFilter;
+        const dateMatch = matchesDateFilter(`${t.dates} ${t.status}`, dateFilter);
+        const textMatch = !q || t.name.toLowerCase().includes(q) || t.game.toLowerCase().includes(q);
+        if ((typeFilter === 'ALL' || typeFilter === 'Tournament') && gameMatch && dateMatch && textMatch) {
+          const tourneyKey = state.tournaments[t.id] ? t.id : 'VCT';
+          results.push({ type: 'Tournament', title: t.name, sub: `${t.game} • ${t.dates} • ${t.prize}`, action: `switchTournament('${tourneyKey}'); navigate('esports');` });
         }
       });
       state.standings.forEach(s => {
-        if ((typeFilter === 'ALL' || typeFilter === 'Team/Player') && (s.team.toLowerCase().includes(q) || s.game.toLowerCase().includes(q))) {
+        const gameMatch = gameFilter === 'ALL' || s.game === gameFilter;
+        const dateMatch = matchesDateFilter('2026', dateFilter);
+        const textMatch = !q || s.team.toLowerCase().includes(q) || s.game.toLowerCase().includes(q);
+        if ((typeFilter === 'ALL' || typeFilter === 'Team/Player') && gameMatch && dateMatch && textMatch) {
           results.push({ type: 'Team/Player', title: `${s.team} (${s.tag})`, sub: `${s.game} • ${s.pts} pts`, action: `navigate('stats');` });
         }
       });
       state.games.forEach(g => {
-        if ((typeFilter === 'ALL' || typeFilter === 'Game') && (g.title.toLowerCase().includes(q) || g.genre.toLowerCase().includes(q))) {
-          results.push({ type: 'Game', title: g.title, sub: `${g.genre} • ${g.platform}`, action: `openGameClipModal('${g.id}');` });
+        const gameMatch = gameFilter === 'ALL' || resolveClipGameKey(g.id) === resolveClipGameKey(gameFilter) || g.disc === gameFilter;
+        const dateMatch = matchesDateFilter(g.releaseDate, dateFilter);
+        const textMatch = !q || g.title.toLowerCase().includes(q) || g.genre.toLowerCase().includes(q) || g.developer.toLowerCase().includes(q);
+        if ((typeFilter === 'ALL' || typeFilter === 'Game') && gameMatch && dateMatch && textMatch) {
+          results.push({ type: 'Game', title: g.title, sub: `${g.genre} • ${g.releaseDate}`, action: `openGameClipModal('${g.id}');` });
         }
       });
       state.articles.forEach(a => {
-        if ((typeFilter === 'ALL' || typeFilter === 'Article') && (a.title.toLowerCase().includes(q) || a.game.toLowerCase().includes(q))) {
-          results.push({ type: 'Article', title: a.title, sub: `${a.game} • ${a.category}`, action: `openArticleModal('${a.id}');` });
+        const gameMatch = gameFilter === 'ALL' || a.game === gameFilter;
+        const dateMatch = matchesDateFilter(a.date, dateFilter);
+        const textMatch = !q || a.title.toLowerCase().includes(q) || a.game.toLowerCase().includes(q) || a.category.toLowerCase().includes(q);
+        if ((typeFilter === 'ALL' || typeFilter === 'Article') && gameMatch && dateMatch && textMatch) {
+          results.push({ type: 'Article', title: a.title, sub: `${a.game} • ${a.category} • ${a.date}`, action: `openArticleModal('${a.id}');` });
         }
       });
 
       dropdown.classList.remove('hidden');
-      list.innerHTML = results.length ? results.slice(0, 8).map(r => `
+      list.innerHTML = results.length ? results.slice(0, 10).map(r => `
         <button type="button" onclick="${r.action} clearGlobalSearch();" class="w-full text-left py-2 px-1.5 hover:bg-obsidian rounded flex items-center justify-between gap-2 text-xs">
           <div class="min-w-0">
             <p class="font-semibold text-white truncate">${r.title}</p>
@@ -2126,9 +2149,15 @@
 
     function clearGlobalSearch() {
       const input = document.getElementById('global-search-input');
+      const gSel = document.getElementById('search-game-filter');
+      const tSel = document.getElementById('search-type-filter');
+      const dSel = document.getElementById('search-date-filter');
       const dropdown = document.getElementById('global-search-dropdown');
       const clearBtn = document.getElementById('clear-search-btn');
       if (input) input.value = '';
+      if (gSel) gSel.value = 'ALL';
+      if (tSel) tSel.value = 'ALL';
+      if (dSel) dSel.value = 'ALL';
       if (dropdown) dropdown.classList.add('hidden');
       if (clearBtn) clearBtn.classList.add('hidden');
     }
@@ -2221,7 +2250,9 @@
 
       const tBody = document.getElementById('home-tournaments-tbody');
       if (tBody) {
-        tBody.innerHTML = tourneys.map(t => `
+        tBody.innerHTML = tourneys.map(t => {
+          const bracketKey = state.tournaments[t.id] ? t.id : 'VCT';
+          return `
           <tr class="ec-row">
             <td class="py-2.5 px-4">
               <div class="flex items-center gap-2.5">
@@ -2240,12 +2271,13 @@
               <span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-mono font-bold ${t.status === 'LIVE' ? 'bg-coralAccent/20 text-coralAccent' : 'bg-obsidian text-slate-400'}">${t.status}</span>
             </td>
             <td class="py-2.5 px-4 text-right">
-              <button type="button" onclick="switchTournament('${t.id}'); navigate('esports');" class="px-2.5 py-1 rounded bg-obsidian border border-borderTight hover:border-cyanAccent text-cyanAccent font-semibold text-[11px]">
+              <button type="button" onclick="switchTournament('${bracketKey}'); navigate('esports');" class="px-2.5 py-1 rounded bg-obsidian border border-borderTight hover:border-cyanAccent text-cyanAccent font-semibold text-[11px]">
                 Bracket
               </button>
             </td>
           </tr>
-        `).join('');
+        `;
+        }).join('');
       }
 
       const lbHead = document.getElementById('home-leaderboard-thead');
@@ -2606,6 +2638,18 @@
         openArticleModal(art.id);
       };
 
+      const hubBtn = document.getElementById('modal-hub-link-btn');
+      const hubLabel = art.hubSlug || `/games/${resolveClipGameKey(art.game)}`;
+      hubBtn.innerHTML = `<i data-lucide="layers" class="w-3.5 h-3.5"></i><span>Hub: ${hubLabel} →</span>`;
+      hubBtn.onclick = () => {
+        closeModal('article-modal');
+        if (hubLabel.includes('/tournaments/')) {
+          navigate('esports');
+        } else {
+          openGameClipModal(art.game);
+        }
+      };
+
       document.getElementById('article-modal').classList.remove('hidden');
       if (window.lucide) lucide.createIcons();
     }
@@ -2687,6 +2731,7 @@
       const newArticle = {
         id: 'auto-' + Date.now(),
         slug: `/news/${pulledItem.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 48)}`,
+        hubSlug: `/games/${resolveClipGameKey(pulledItem.game)}`,
         title: pulledItem.title,
         game: pulledItem.game,
         category: pulledItem.category,
@@ -2773,9 +2818,11 @@
       const idx = state.currentUser.favoriteGames.indexOf(gameId);
       if (idx === -1) {
         state.currentUser.favoriteGames.push(gameId);
+        recordActivity(`Favorited game: ${gameId}`);
         showToast('Added to favorite games.', 'success');
       } else {
         state.currentUser.favoriteGames.splice(idx, 1);
+        recordActivity(`Removed favorite game: ${gameId}`);
         showToast('Removed from favorite games.', 'info');
       }
       saveState();
@@ -2828,6 +2875,29 @@
           </div>
         `;
       }).join('');
+
+      const dbCal = document.getElementById('db-release-calendar-preview');
+      if (dbCal) {
+        dbCal.innerHTML = state.releases.slice(0, 3).map(r => `
+          <div class="bg-obsidian border border-borderTight rounded p-2.5 flex items-center justify-between gap-2 text-xs">
+            <div>
+              <p class="font-semibold text-white">${r.title}</p>
+              <span class="text-[11px] font-mono text-slate-400">${r.date} • ${r.platform}</span>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-cyanAccent/10 text-cyanAccent font-mono text-[10px]">${r.genre}</span>
+          </div>
+        `).join('');
+      }
+
+      const dbGloss = document.getElementById('db-glossary-preview');
+      if (dbGloss) {
+        dbGloss.innerHTML = state.glossary.slice(0, 4).map(item => `
+          <div class="bg-obsidian border border-borderTight rounded p-2.5 text-xs">
+            <p class="font-bold text-cyanAccent">${item.term}</p>
+            <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-2">${item.def}</p>
+          </div>
+        `).join('');
+      }
     }
 
     function switchToolsTab(tab) {
@@ -2942,6 +3012,7 @@
       if (!th) return;
       th.liked = !th.liked;
       th.likes += th.liked ? 1 : -1;
+      recordActivity(`${th.liked ? 'Upvoted' : 'Unvoted'} thread: "${th.title}"`);
       saveState();
       renderCommunityView();
     }
@@ -2953,7 +3024,9 @@
       if (!text) return;
       const th = state.threads.find(t => t.id === threadId);
       if (th) {
-        th.comments.push({ author: state.currentUser.username, text, time: 'Just now' });
+        const authorName = state.currentUser.loggedIn ? state.currentUser.username : 'GuestGamer';
+        th.comments.push({ author: authorName, text, time: 'Just now' });
+        recordActivity(`Replied to thread: "${th.title}"`);
         saveState();
         renderCommunityView();
         showToast('Reply posted!', 'success');
@@ -2970,17 +3043,19 @@
       const tag = document.getElementById('new-thread-tag').value;
       const body = document.getElementById('new-thread-body').value.trim();
       if (!title || !body) return;
+      const authorName = state.currentUser.loggedIn ? state.currentUser.username : 'GuestGamer';
       state.threads.unshift({
         id: 'th-' + Date.now(),
         title,
         tag,
-        author: state.currentUser.username,
+        author: authorName,
         time: 'Just now',
         likes: 1,
         liked: true,
         body,
         comments: []
       });
+      recordActivity(`Created forum thread: "${title}"`);
       saveState();
       closeModal('new-thread-modal');
       event.target.reset();
@@ -2997,6 +3072,7 @@
       }
       poll.votedIndex = optIdx;
       poll.options[optIdx].votes++;
+      recordActivity(`Voted in poll: "${poll.question}"`);
       saveState();
       renderHomeView();
       renderCommunityView();
@@ -3065,17 +3141,18 @@
 
       const profCard = document.getElementById('community-profile-card');
       if (profCard) {
+        const initials = (state.currentUser.fullName || 'KF').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
         profCard.innerHTML = `
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-lg bg-cyanAccent text-obsidian font-display font-bold flex items-center justify-center">KE</div>
+            <div class="w-10 h-10 rounded-lg bg-cyanAccent text-obsidian font-display font-bold flex items-center justify-center">${initials}</div>
             <div>
               <p class="font-display font-bold text-sm text-white">${state.currentUser.fullName}</p>
-              <p class="text-[11px] font-mono text-cyanAccent">@${state.currentUser.username}</p>
+              <p class="text-[11px] font-mono text-cyanAccent">@${state.currentUser.username} • ${state.currentUser.loggedIn ? 'SIGNED IN' : 'GUEST'}</p>
             </div>
           </div>
           <p class="text-xs text-slate-400">${state.currentUser.bio}</p>
           <button type="button" onclick="openProfileDrawer()" class="w-full py-1.5 rounded bg-obsidian border border-borderTight hover:border-cyanAccent text-xs text-cyanAccent font-semibold">
-            Manage Profile & Watchlist (${state.currentUser.watchlist.length})
+            Manage Profile, Auth & Watchlist (${state.currentUser.watchlist.length})
           </button>
         `;
       }
@@ -3093,6 +3170,7 @@
       state.articles.unshift({
         id: 'art-' + Date.now(),
         slug: `/news/${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 45)}`,
+        hubSlug: `/games/${resolveClipGameKey(game)}`,
         title,
         game,
         category,
@@ -3102,6 +3180,7 @@
         summary,
         body
       });
+      recordActivity(`Published article: "${title}"`);
       saveState();
       event.target.reset();
       renderHomeView();
@@ -3119,9 +3198,10 @@
       const description = document.getElementById('admin-game-desc').value.trim();
       if (!title) return;
 
+      const gameId = title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
       state.games.unshift({
-        id: title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-        slug: `/games/${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+        id: gameId,
+        slug: `/games/${gameId}`,
         title,
         disc: 'ALL',
         genre,
@@ -3132,6 +3212,7 @@
         esportsTier: 'Community Tracked',
         description
       });
+      recordActivity(`Added game to database: "${title}"`);
       saveState();
       event.target.reset();
       renderHomeView();
@@ -3147,6 +3228,7 @@
           if (side === 'B') m.scoreB = Math.max(0, m.scoreB + delta);
         }
       });
+      recordActivity(`Updated match ${matchId} score (${side} ${delta > 0 ? '+1' : '-1'})`);
       saveState();
       renderHomeView();
       renderEsportsView();
@@ -3155,6 +3237,7 @@
 
     function adminDeleteThread(threadId) {
       state.threads = state.threads.filter(t => t.id !== threadId);
+      recordActivity(`Moderated/removed forum thread ${threadId}`);
       saveState();
       renderCommunityView();
       renderAdminView();
@@ -3214,19 +3297,58 @@
     function renderHeaderAuth() {
       const btn = document.getElementById('header-auth-btn');
       if (!btn) return;
-      btn.innerHTML = `
-        <span class="w-5 h-5 rounded bg-cyanAccent text-obsidian font-display font-bold text-[11px] flex items-center justify-center">KE</span>
-        <span class="font-semibold text-white hidden sm:inline">${state.currentUser.username}</span>
-      `;
+      if (state.currentUser.loggedIn) {
+        const initials = (state.currentUser.fullName || 'KF').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+        btn.innerHTML = `
+          <span class="w-5 h-5 rounded bg-cyanAccent text-obsidian font-display font-bold text-[11px] flex items-center justify-center">${initials}</span>
+          <span class="font-semibold text-white hidden sm:inline">${state.currentUser.username}</span>
+        `;
+      } else {
+        btn.innerHTML = `
+          <span class="w-5 h-5 rounded bg-obsidian border border-borderSubtle text-cyanAccent font-mono font-bold text-[10px] flex items-center justify-center">IN</span>
+          <span class="font-semibold text-cyanAccent hidden sm:inline">Login / Register</span>
+        `;
+      }
+    }
+
+    function saveProfileSettings(event) {
+      event.preventDefault();
+      const fullName = document.getElementById('prof-fullname-input')?.value.trim();
+      const username = document.getElementById('prof-username-input')?.value.trim();
+      const genre = document.getElementById('prof-genre-input')?.value.trim();
+      const bio = document.getElementById('prof-bio-input')?.value.trim();
+      if (fullName) state.currentUser.fullName = fullName;
+      if (username) state.currentUser.username = username;
+      if (genre) state.currentUser.favoriteGenre = genre;
+      if (bio !== undefined) state.currentUser.bio = bio;
+      state.currentUser.loggedIn = true;
+      recordActivity('Updated gamer profile settings');
+      saveState();
+      renderHeaderAuth();
+      renderCommunityView();
+      openProfileDrawer();
+      showToast('Profile saved!', 'success');
+    }
+
+    function toggleAuthSession() {
+      state.currentUser.loggedIn = !state.currentUser.loggedIn;
+      recordActivity(state.currentUser.loggedIn ? 'Signed in to gamer account' : 'Signed out to guest mode');
+      saveState();
+      renderHeaderAuth();
+      renderCommunityView();
+      openProfileDrawer();
+      showToast(state.currentUser.loggedIn ? `Signed in as @${state.currentUser.username}` : 'Signed out.', 'info');
     }
 
     function toggleWatchlist(itemId, label = 'Item') {
       const idx = state.currentUser.watchlist.indexOf(itemId);
       if (idx === -1) {
         state.currentUser.watchlist.push(itemId);
+        recordActivity(`Saved "${label}" to Watchlist`);
         showToast(`Saved "${label}" to Watchlist!`, 'success');
       } else {
         state.currentUser.watchlist.splice(idx, 1);
+        recordActivity(`Removed "${label}" from Watchlist`);
         showToast(`Removed "${label}" from Watchlist.`, 'info');
       }
       saveState();
@@ -3237,25 +3359,76 @@
       const body = document.getElementById('profile-modal-body');
       if (body) {
         const savedArticles = state.articles.filter(a => state.currentUser.watchlist.includes(a.id));
+        const savedReleases = state.releases.filter(r => state.currentUser.watchlist.includes(r.id));
+        const favGameObjs = state.games.filter(g => state.currentUser.favoriteGames.includes(g.id));
         body.innerHTML = `
           <div class="bg-obsidian border border-borderTight rounded-lg p-4 space-y-2">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-2">
               <div>
                 <p class="font-display font-bold text-base text-white">${state.currentUser.fullName}</p>
                 <p class="text-xs font-mono text-cyanAccent">@${state.currentUser.username} • ${state.currentUser.favoriteGenre}</p>
               </div>
-              <span class="px-2 py-0.5 rounded bg-emeraldAccent/15 text-emeraldAccent font-mono text-[11px]">PRO ANALYST</span>
+              <button type="button" onclick="toggleAuthSession()" class="px-2.5 py-1 rounded border border-borderSubtle hover:border-cyanAccent text-[11px] font-mono text-slate-200">
+                ${state.currentUser.loggedIn ? 'Sign Out' : 'Sign In'}
+              </button>
             </div>
             <p class="text-xs text-slate-300">${state.currentUser.bio}</p>
           </div>
+
+          <form onsubmit="saveProfileSettings(event)" class="bg-obsidian border border-borderTight rounded-lg p-3.5 space-y-2.5 text-xs">
+            <p class="font-display font-bold text-[11px] uppercase tracking-wider text-cyanAccent">Edit Gamer Profile</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">Display Name</label>
+                <input type="text" id="prof-fullname-input" value="${state.currentUser.fullName}" class="w-full bg-card border border-borderTight rounded px-2.5 py-1.5 text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">Handle (@username)</label>
+                <input type="text" id="prof-username-input" value="${state.currentUser.username}" class="w-full bg-card border border-borderTight rounded px-2.5 py-1.5 text-white" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Favorite Genre / Role</label>
+              <input type="text" id="prof-genre-input" value="${state.currentUser.favoriteGenre}" class="w-full bg-card border border-borderTight rounded px-2.5 py-1.5 text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">Bio</label>
+              <input type="text" id="prof-bio-input" value="${state.currentUser.bio}" class="w-full bg-card border border-borderTight rounded px-2.5 py-1.5 text-white" />
+            </div>
+            <button type="submit" class="px-3 py-1.5 rounded bg-cyanAccent text-obsidian font-bold text-xs">Save Profile</button>
+          </form>
+
           <div class="space-y-2">
-            <h4 class="font-display font-bold text-xs uppercase tracking-wider text-cyanAccent">Saved Watchlist (${savedArticles.length})</h4>
-            ${savedArticles.length ? savedArticles.map(a => `
+            <h4 class="font-display font-bold text-xs uppercase tracking-wider text-emeraldAccent">Favorite Games (${favGameObjs.length})</h4>
+            <div class="flex flex-wrap gap-1.5">
+              ${favGameObjs.length ? favGameObjs.map(g => `
+                <button type="button" onclick="closeModal('profile-modal'); openGameClipModal('${g.id}');" class="px-2.5 py-1 rounded bg-obsidian border border-borderTight hover:border-cyanAccent text-xs text-white">${g.title}</button>
+              `).join('') : '<p class="text-xs text-slate-400">No favorite games selected yet.</p>'}
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <h4 class="font-display font-bold text-xs uppercase tracking-wider text-cyanAccent">Saved Watchlist (${savedArticles.length + savedReleases.length})</h4>
+            ${savedArticles.map(a => `
               <div class="bg-obsidian border border-borderTight rounded p-2.5 flex items-center justify-between text-xs">
                 <span class="text-white font-semibold">${a.title}</span>
                 <button type="button" onclick="openArticleModal('${a.id}'); closeModal('profile-modal');" class="text-cyanAccent hover:underline">Open</button>
               </div>
-            `).join('') : '<p class="text-xs text-slate-400">No bookmarked articles yet.</p>'}
+            `).join('')}
+            ${savedReleases.map(r => `
+              <div class="bg-obsidian border border-borderTight rounded p-2.5 flex items-center justify-between text-xs">
+                <span class="text-white font-semibold">${r.title} (${r.date})</span>
+                <button type="button" onclick="closeModal('profile-modal'); navigate('tools'); switchToolsTab('calendar');" class="text-emeraldAccent hover:underline">Calendar</button>
+              </div>
+            `).join('')}
+            ${(!savedArticles.length && !savedReleases.length) ? '<p class="text-xs text-slate-400">No bookmarked items yet.</p>' : ''}
+          </div>
+
+          <div class="space-y-1.5">
+            <h4 class="font-display font-bold text-xs uppercase tracking-wider text-amberAccent">Recent Activity Log</h4>
+            <ul class="bg-obsidian border border-borderTight rounded p-2.5 space-y-1 text-[11px] font-mono text-slate-300">
+              ${state.currentUser.activityLog.slice(0, 6).map(act => `<li>• ${act}</li>`).join('')}
+            </ul>
           </div>
         `;
       }
