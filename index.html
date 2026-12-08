@@ -959,7 +959,7 @@
               </select>
             </div>
             <div class="flex items-center gap-1.5">
-              <input type="text" id="admin-clip-url-input" placeholder="lol.mp4" class="flex-1 bg-obsidian border border-borderTight rounded px-2.5 py-1.5 text-xs text-white" />
+              <input type="text" id="admin-clip-url-input" placeholder="Paste YouTube or .mp4 URL..." class="flex-1 bg-obsidian border border-borderTight rounded px-2.5 py-1.5 text-xs text-white" />
               <button type="button" onclick="applyCustomStreamUrl('admin-clip-url-input')" class="px-2.5 py-1.5 rounded bg-cyanAccent text-obsidian font-bold text-xs">
                 Set URL
               </button>
@@ -1550,8 +1550,8 @@
     ['mlbb', 'valorant', 'lol', 'cs2', 'dota2'].forEach(k => {
       const existing = state.gameClipMedia[k];
       state.gameClipMedia[k] = {
-        mode: (existing && existing.mode) || 'local',
-        streamUrl: (existing && existing.streamUrl) || (k === 'mlbb' ? (state.customStreamUrl || '') : ''),
+        mode: (existing && existing.mode && existing.mode !== 'local') ? existing.mode : 'synth',
+        streamUrl: (existing && existing.streamUrl) || '',
         localUrl: (existing && existing.localUrl && !existing.localUrl.startsWith('blob:')) ? existing.localUrl : getDefaultMp4ForGame(k, 0),
         localName: (existing && existing.localName && !existing.localName.startsWith('blob:')) ? existing.localName : `${k === 'dota2' ? 'dota' : k}.mp4`
       };
@@ -1563,7 +1563,7 @@
       state.gameClipMedia = state.gameClipMedia || {};
       if (!state.gameClipMedia[k]) {
         state.gameClipMedia[k] = {
-          mode: 'local',
+          mode: 'synth',
           streamUrl: '',
           localUrl: getDefaultMp4ForGame(k, state.activeClipIndex),
           localName: `builtin-${k}-clip.mp4`
@@ -1578,7 +1578,7 @@
       state = JSON.parse(JSON.stringify(DEFAULT_STATE));
       ['mlbb', 'valorant', 'lol', 'cs2', 'dota2'].forEach(k => {
         state.gameClipMedia[k] = {
-          mode: 'local',
+          mode: 'synth',
           streamUrl: '',
           localUrl: getDefaultMp4ForGame(k, 0),
           localName: `builtin-${k}-clip.mp4`
@@ -1639,19 +1639,25 @@
         { title: 'LoL Elder Dragon Teamfight Clip', event: 'LCK Regional Gauntlet • T1 vs Gen.G', log: 'Faker Azir 4-man Shurima Shuffle at river choke', accent: '#3B82F6' }
       ],
       dota2: [
-        { title: 'Dota 2 Roshan Pit Teamfight Clip', event: 'ESL One Bangkok 2026 • Team Liquid', log: 'Smoke gank into 3-hero Black Hole steals Aegis', accent: '#A855F7' }
+        { title: 'Dota 2 Roshan Pit Teamfight Clip', event: 'ESL One Bangkok 2026 • Team Liquid vs OG', log: 'Aegis snatch and 5-man combo at Roshan pit', accent: '#A855F7' }
       ]
     };
 
-    function selectHeroClipGame(gameKey) {
-      state.activeClipGame = resolveClipGameKey(gameKey);
-      state.activeClipIndex = 0;
-      const media = getGameMedia(state.activeClipGame);
-      if (media.mode === 'local' && (!media.localUrl || media.localUrl.startsWith('blob:'))) {
-        media.localUrl = getDefaultMp4ForGame(state.activeClipGame, 0);
+    function handleClipVideoError(videoEl, gameKey, clipIdx = 0) {
+      if (!videoEl) return;
+      const k = resolveClipGameKey(gameKey);
+      const list = BUILTIN_GAME_MP4_CLIPS[k] || BUILTIN_GAME_MP4_CLIPS.mlbb;
+      const currentSrc = videoEl.getAttribute('src') || '';
+      const nextFallback = list.find(src => src !== currentSrc);
+      if (nextFallback && !videoEl.dataset.fallbackTried) {
+        videoEl.dataset.fallbackTried = '1';
+        videoEl.src = nextFallback;
+        enforceUntouchableVideos();
+        return;
       }
-      clipSynthElapsed = 0;
-      saveState();
+      // If local/remote MP4 isn't available yet, fall back to the animated canvas clip so the stage is never blank
+      const media = getGameMedia(k);
+      media.mode = 'synth';
       renderLiveClipStages();
     }
 
@@ -1762,57 +1768,110 @@
         clipSynthElapsed += 0.025;
         const k = resolveClipGameKey(state.activeClipGame);
         const v = resolveGameVisual(k);
+        const reels = GAME_CLIP_REELS[k] || GAME_CLIP_REELS.mlbb;
+        const clip = reels[state.activeClipIndex % reels.length];
+
         ['hero-clip-canvas', 'home-stage-canvas', 'db-stage-canvas', 'modal-clip-canvas'].forEach(id => {
           const canvas = document.getElementById(id);
           if (!canvas) return;
-          const rect = canvas.getBoundingClientRect();
-          if (rect.width > 0 && (canvas.width !== Math.floor(rect.width) || canvas.height !== Math.floor(rect.height))) {
-            canvas.width = Math.floor(rect.width);
-            canvas.height = Math.floor(rect.height);
+          const parent = canvas.parentElement;
+          const targetW = Math.max(320, Math.floor((parent && parent.clientWidth) || canvas.clientWidth || 720));
+          const targetH = Math.max(224, Math.floor((parent && parent.clientHeight) || canvas.clientHeight || 288));
+          if (canvas.width !== targetW || canvas.height !== targetH) {
+            canvas.width = targetW;
+            canvas.height = targetH;
           }
           const ctx = canvas.getContext('2d');
-          const w = canvas.width || 640;
-          const h = canvas.height || 260;
+          if (!ctx) return;
+          const w = canvas.width;
+          const h = canvas.height;
 
-          ctx.fillStyle = '#090D14';
+          // Rich esports broadcast arena background
+          const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+          bgGrad.addColorStop(0, '#0B1220');
+          bgGrad.addColorStop(0.5, '#111827');
+          bgGrad.addColorStop(1, '#090D14');
+          ctx.fillStyle = bgGrad;
           ctx.fillRect(0, 0, w, h);
 
-          ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+          // Tactical grid
+          ctx.strokeStyle = 'rgba(255,255,255,0.045)';
           ctx.lineWidth = 1;
-          for (let x = 0; x < w; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
-          for (let y = 0; y < h; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+          for (let x = 0; x < w; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+          for (let y = 0; y < h; y += 32) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
 
+          // Top live telemetry bar inside clip frame
+          ctx.fillStyle = 'rgba(13, 17, 23, 0.85)';
+          ctx.fillRect(14, 14, w - 28, 30);
+          ctx.strokeStyle = 'rgba(0, 229, 255, 0.25)';
+          ctx.strokeRect(14, 14, w - 28, 30);
+
+          ctx.fillStyle = '#FF4655';
+          ctx.beginPath();
+          ctx.arc(28, 29, 5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#E6EDF3';
+          ctx.font = 'bold 11px "JetBrains Mono", monospace';
+          ctx.fillText(`LIVE REPLAY • ${v.title.toUpperCase()}`, 40, 33);
+
+          ctx.fillStyle = v.color;
+          const sec = Math.floor(clipSynthElapsed % 60).toString().padStart(2, '0');
+          ctx.fillText(`01:${sec} • 60 FPS`, Math.max(40, w - 126), 33);
+
+          // Central objective ring & animated team skirmish
           const cx = w / 2;
-          const cy = h / 2;
-          const pulse = 44 + Math.sin(clipSynthElapsed * 2.5) * 8;
-          ctx.strokeStyle = v.color + '66';
-          ctx.setLineDash([5, 5]);
+          const cy = h / 2 + 8;
+          const pulse = 48 + Math.sin(clipSynthElapsed * 2.6) * 10;
+
+          ctx.strokeStyle = v.color + '88';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([7, 5]);
           ctx.beginPath();
           ctx.arc(cx, cy, pulse, 0, Math.PI * 2);
           ctx.stroke();
           ctx.setLineDash([]);
 
-          for (let i = 0; i < 4; i++) {
-            const angle = clipSynthElapsed * 1.4 + (i * Math.PI) / 2;
-            const bx = cx - 90 + Math.cos(angle) * 36;
-            const by = cy + Math.sin(angle * 1.3) * 42;
-            ctx.fillStyle = '#10B981';
-            ctx.beginPath();
-            ctx.arc(bx, by, 6, 0, Math.PI * 2);
-            ctx.fill();
-
-            const rx = cx + 90 - Math.cos(angle) * 36;
-            const ry = cy - Math.sin(angle * 1.3) * 42;
-            ctx.fillStyle = '#FF4655';
-            ctx.beginPath();
-            ctx.arc(rx, ry, 6, 0, Math.PI * 2);
-            ctx.fill();
-          }
-
+          // Objective core
+          ctx.fillStyle = v.color + '33';
+          ctx.beginPath();
+          ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+          ctx.fill();
           ctx.fillStyle = v.color;
           ctx.beginPath();
-          ctx.arc(cx, cy, 8 + Math.sin(clipSynthElapsed * 4) * 2, 0, Math.PI * 2);
+          ctx.arc(cx, cy, 8 + Math.sin(clipSynthElapsed * 4.5) * 2, 0, Math.PI * 2);
           ctx.fill();
+
+          // Blue & Red squad markers moving dynamically around the engagement zone
+          for (let i = 0; i < 4; i++) {
+            const angle = clipSynthElapsed * 1.35 + (i * Math.PI) / 2;
+            const bx = cx - Math.min(120, w * 0.16) + Math.cos(angle) * 38;
+            const by = cy + Math.sin(angle * 1.25) * 40;
+            ctx.fillStyle = '#10B981';
+            ctx.beginPath();
+            ctx.arc(bx, by, 7, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#0D1117';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            const rx = cx + Math.min(120, w * 0.16) - Math.cos(angle) * 38;
+            const ry = cy - Math.sin(angle * 1.25) * 40;
+            ctx.fillStyle = '#FF4655';
+            ctx.beginPath();
+            ctx.arc(rx, ry, 7, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#0D1117';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+
+          // Bottom caption inside clip frame
+          ctx.fillStyle = 'rgba(13, 17, 23, 0.88)';
+          ctx.fillRect(14, h - 42, w - 28, 28);
+          ctx.fillStyle = '#E6EDF3';
+          ctx.font = '600 12px Inter, sans-serif';
+          ctx.fillText(clip.log, 24, h - 24);
         });
         clipAnimFrameId = requestAnimationFrame(drawFrame);
       }
