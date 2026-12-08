@@ -1648,13 +1648,32 @@
     function enforceUntouchableVideos() {
       document.querySelectorAll('video.gamexis-untouchable-video').forEach(vid => {
         try {
+          vid.autoplay = true;
           vid.controls = false;
           vid.removeAttribute('controls');
           vid.muted = true;
+          vid.defaultMuted = true;
           vid.loop = true;
           vid.playsInline = true;
+          vid.setAttribute('playsinline', '');
+          vid.setAttribute('webkit-playsinline', '');
+          if (vid.readyState === 0) {
+            vid.load();
+          }
           const p = vid.play();
-          if (p && typeof p.catch === 'function') p.catch(() => {});
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => {
+              const unlockOnce = () => {
+                vid.muted = true;
+                const retry = vid.play();
+                if (retry && typeof retry.catch === 'function') retry.catch(() => {});
+                window.removeEventListener('pointerdown', unlockOnce);
+                window.removeEventListener('keydown', unlockOnce);
+              };
+              window.addEventListener('pointerdown', unlockOnce, { once: true });
+              window.addEventListener('keydown', unlockOnce, { once: true });
+            });
+          }
         } catch (e) {}
       });
     }
@@ -1674,7 +1693,7 @@
       } else {
         stageMediaHtml = `
           <div class="relative w-full h-56 sm:h-72 bg-black overflow-hidden select-none" oncontextmenu="return false;">
-            <video src="${videoSrc}" onerror="handleClipVideoError(this, '${k}', ${state.activeClipIndex})" class="gamexis-untouchable-video w-full h-full object-cover bg-black" autoplay muted loop playsinline disablePictureInPicture controlsList="nodownload nofullscreen noremoteplayback" tabindex="-1"></video>
+            <video src="${videoSrc}" onloadedmetadata="this.muted=true;this.play().catch(()=>{})" oncanplay="this.muted=true;this.play().catch(()=>{})" onerror="handleClipVideoError(this, '${k}', ${state.activeClipIndex})" class="gamexis-untouchable-video w-full h-full object-cover bg-black" autoplay muted loop playsinline webkit-playsinline preload="auto" disablePictureInPicture controlsList="nodownload nofullscreen noremoteplayback" tabindex="-1"></video>
             <div class="absolute inset-0 z-10 pointer-events-auto" aria-hidden="true"></div>
           </div>
         `;
@@ -3219,8 +3238,15 @@
       document.body.appendChild(picker);
       renderAll();
       startAutomatedNewsEngine();
+      enforceUntouchableVideos();
+      setTimeout(enforceUntouchableVideos, 250);
       setInterval(enforceUntouchableVideos, 1500);
+    });
+
+    window.addEventListener('load', () => {
+      enforceUntouchableVideos();
     });
   </script>
 </body>
-</html>
+</html></selection-tag>```
+eof
