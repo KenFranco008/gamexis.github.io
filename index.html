@@ -303,7 +303,7 @@
     <!-- ========================================================= -->
     <section id="view-home" class="space-y-5">
 
-      <!-- TOP OFFICIAL-STYLE GAME HERO CLIP BANNER (DOTA 2 / VAL / CS2 STYLE) -->
+      <!-- TOP OFFICIAL-STYLE GAME HERO CLIP BANNER -->
       <div id="home-top-hero-clip" class="bg-card border border-borderTight rounded-lg overflow-hidden shadow-xl"></div>
 
       <!-- Compact Hero Analytical Banner + 4 KPI Metric Cards -->
@@ -1216,6 +1216,7 @@
   <!-- JAVASCRIPT DATA & APPLICATION ENGINE                      -->
   <!-- ========================================================= -->
   <script>
+    // Default application state containing tournaments, rankings, articles, games, tools, and community data
     const DEFAULT_STATE = {
       spoilerShield: false,
       activeView: 'home',
@@ -1225,7 +1226,7 @@
       clipPlaying: true,
       clipSpeed: 1,
       clipSoundEnabled: false,
-      clipSourceMode: 'synth',
+      clipSourceMode: 'local',
       customStreamUrl: '',
       homeLeaderboardTab: 'teams',
       activeNewsCat: 'ALL',
@@ -1465,17 +1466,26 @@
       ]
     };
 
-    let state = JSON.parse(localStorage.getItem('gamexis_escharts_v1')) || JSON.parse(JSON.stringify(DEFAULT_STATE));
+    // Safely load persisted state from localStorage with fallback to DEFAULT_STATE
+    let state;
+    try {
+      const savedRaw = localStorage.getItem('gamexis_escharts_v1');
+      state = savedRaw ? JSON.parse(savedRaw) : JSON.parse(JSON.stringify(DEFAULT_STATE));
+    } catch (e) {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
     let playerChartInstance = null;
     let viewershipChartInstance = null;
     let clipSynthElapsed = 0;
-    let clipLastFeedStep = -1;
     let clipAnimFrameId = null;
 
     function saveState() {
       try {
         localStorage.setItem('gamexis_escharts_v1', JSON.stringify(state));
-      } catch (e) {}
+      } catch (e) {
+        // Ignore storage quota or private-mode errors
+      }
     }
 
     function resolveClipGameKey(raw) {
@@ -1488,7 +1498,7 @@
       return 'mlbb';
     }
 
-    state.activeClipGame = 'mlbb';
+    state.activeClipGame = resolveClipGameKey(state.activeClipGame || 'mlbb');
     state.activeClipIndex = Number.isInteger(state.activeClipIndex) ? state.activeClipIndex : 0;
     state.clipPlaying = state.clipPlaying !== undefined ? state.clipPlaying : true;
     state.clipSpeed = state.clipSpeed || 1;
@@ -1546,7 +1556,7 @@
         localName: (existing && existing.localName && !existing.localName.startsWith('blob:')) ? existing.localName : `${k === 'dota2' ? 'dota' : k}.mp4`
       };
     });
-    localStorage.setItem('gamexis_escharts_v1', JSON.stringify(state));
+    saveState();
 
     function getGameMedia(gameKey = state.activeClipGame) {
       const k = resolveClipGameKey(gameKey);
@@ -1674,7 +1684,9 @@
               window.addEventListener('keydown', unlockOnce, { once: true });
             });
           }
-        } catch (e) {}
+        } catch (e) {
+          // Ignore autoplay restriction errors
+        }
       });
     }
 
@@ -2070,7 +2082,7 @@
     }
 
     function markAllNotifsRead() {
-      state.notifications.forEach(n => n.unread = false);
+      state.notifications.forEach(n => { n.unread = false; });
       saveState();
       renderNotifications();
     }
@@ -2600,7 +2612,9 @@
             }
           }
         }
-      } catch (e) {}
+      } catch (e) {
+        // Fallback to curated esports wire queue when offline or rate-limited
+      }
 
       if (!pulledItem) {
         const template = AUTOMATED_ESPORTS_WIRE_QUEUE[autoWirePointer % AUTOMATED_ESPORTS_WIRE_QUEUE.length];
@@ -3248,5 +3262,4 @@
     });
   </script>
 </body>
-</html></selection-tag>```
-eof
+</html>
